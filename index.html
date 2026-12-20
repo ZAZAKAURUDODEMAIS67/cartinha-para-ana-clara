@@ -1,0 +1,1930 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Cartinha para Ana Clara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#0c0610;
+        --bg2:#150a1c;
+        --panel:#1b0f26;
+        --panel2:#221331;
+        --line:rgba(255,143,171,.18);
+        --rose:#ff4d6d;
+        --rose2:#ff8fab;
+        --rose-soft:#ffc2d1;
+        --cream:#fdf3f5;
+        --muted:#c9a7b8;
+        --gold:#f2c879;
+        --radius:22px;
+        --serif:"Playfair Display", Georgia, serif;
+        --sans:"Manrope", system-ui, sans-serif;
+        --hand:"Caveat", cursive;
+        --mono:"JetBrains Mono", monospace;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--cream);
+        font-family:var(--sans); line-height:1.65;
+        overflow-x:hidden;
+      }
+      ::selection{ background:var(--rose); color:#fff; }
+
+      /* ---------- floating hearts backdrop ---------- */
+      #hearts-bg{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+      #hearts-bg span{
+        position:absolute; bottom:-6vh; color:var(--rose);
+        opacity:0; animation:floatUp linear infinite; user-select:none;
+      }
+      @keyframes floatUp{
+        0%{ transform:translateY(0) rotate(0deg) scale(1); opacity:0; }
+        8%{ opacity:.16; }
+        92%{ opacity:.12; }
+        100%{ transform:translateY(-112vh) rotate(40deg) scale(1.15); opacity:0; }
+      }
+      .glow{
+        position:fixed; inset:0; pointer-events:none; z-index:0;
+        background:
+          radial-gradient(60vw 40vh at 15% -5%, rgba(255,77,109,.07), transparent 60%),
+          radial-gradient(70vw 50vh at 50% 110%, rgba(255,77,109,.05), transparent 60%);
+      }
+
+      /* ---------- gate ---------- */
+      #gate{
+        position:relative; z-index:2; min-height:100svh;
+        display:flex; align-items:center; justify-content:center;
+        padding:28px 18px 48px;
+      }
+      .gate-card{
+        width:100%; max-width:440px; text-align:center;
+        background:linear-gradient(170deg, var(--panel2), var(--panel));
+        border:1px solid var(--line); border-radius:28px;
+        padding:44px 30px 38px;
+        box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02) inset;
+      }
+      .gate-heart{
+        font-size:52px; color:var(--rose); line-height:1;
+        display:inline-block; animation:beat 1.6s ease-in-out infinite;
+        filter:drop-shadow(0 0 18px rgba(255,77,109,.65));
+      }
+      @keyframes beat{ 0%,100%{ transform:scale(1);} 12%{ transform:scale(1.18);} 24%{ transform:scale(1);} 36%{ transform:scale(1.14);} 48%{ transform:scale(1);} }
+      .gate-card h1{
+        font-family:var(--serif); font-weight:900; font-size:2rem; line-height:1.15;
+        margin:18px 0 6px;
+      }
+      .gate-card h1 em{ color:var(--rose2); font-style:italic; }
+      .gate-card p{ color:var(--muted); margin:0 0 26px; font-size:.98rem; }
+      .gate-card label{
+        display:block; text-align:left; font-size:.8rem; font-weight:800;
+        letter-spacing:.14em; text-transform:uppercase; color:var(--rose2); margin-bottom:8px;
+      }
+      .gate-card input{
+        width:100%; padding:15px 18px; border-radius:14px;
+        background:#0e0716; border:1.5px solid var(--line); color:var(--cream);
+        font-family:var(--sans); font-size:1.05rem; outline:none; transition:border-color .2s, box-shadow .2s;
+      }
+      .gate-card input:focus{ border-color:var(--rose); box-shadow:0 0 0 4px rgba(255,77,109,.18); }
+      .gate-error{
+        min-height:1.4em; color:#ff9db1; font-size:.9rem; font-weight:600; margin:10px 0 4px;
+      }
+      .btn{
+        appearance:none; border:none; cursor:pointer; font-family:var(--sans);
+        font-weight:800; border-radius:999px; min-height:52px;
+        padding:14px 30px; font-size:1rem; transition:transform .15s, box-shadow .2s, background .2s;
+      }
+      .btn:active{ transform:scale(.97); }
+      .btn-rose{
+        background:linear-gradient(135deg, #ff5c7a, var(--rose) 55%, #d6336c);
+        color:#fff; box-shadow:0 12px 32px rgba(255,77,109,.4); width:100%;
+      }
+      .btn-rose:hover{ box-shadow:0 16px 40px rgba(255,77,109,.55); }
+      .gate-hint{ margin-top:18px; font-family:var(--hand); font-size:1.3rem; color:var(--muted); }
+      .shake{ animation:shake .45s ease; }
+      @keyframes shake{ 0%,100%{transform:translateX(0);} 20%{transform:translateX(-9px);} 40%{transform:translateX(9px);} 60%{transform:translateX(-6px);} 80%{transform:translateX(6px);} }
+
+      /* ---------- sticky mini bar ---------- */
+      #topbar{
+        position:fixed; top:0; left:0; right:0; z-index:40;
+        display:flex; align-items:center; justify-content:center; gap:9px;
+        padding:10px 16px calc(10px + env(safe-area-inset-top, 0px));
+        background:rgba(12,6,16,.72); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--line);
+        transform:translateY(-110%); transition:transform .45s ease;
+        font-family:var(--serif); font-style:italic; font-size:1rem; color:var(--rose-soft);
+      }
+      #topbar.show{ transform:translateY(0); }
+      #topbar .th{ color:var(--rose); font-style:normal; animation:beat 1.6s ease-in-out infinite; display:inline-block; }
+
+      /* ---------- layout ---------- */
+      main{ position:relative; z-index:1; }
+      .wrap{ max-width:680px; margin:0 auto; padding:0 20px; }
+      section{ padding:104px 0 14px; }
+      .kicker{
+        font-family:var(--mono); font-size:.78rem; letter-spacing:.22em;
+        color:var(--gold); text-transform:uppercase; text-align:center; margin:0 0 12px;
+      }
+      h2.title{
+        font-family:var(--serif); font-weight:900; text-align:center;
+        font-size:clamp(1.9rem, 6.4vw, 2.7rem); line-height:1.12; margin:0 0 14px;
+      }
+      h2.title em{ color:var(--rose2); font-style:italic; }
+      .sub{ text-align:center; color:var(--muted); max-width:52ch; margin:0 auto 30px; }
+      .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; }
+      .reveal.in{ opacity:1; transform:none; }
+
+      /* ---------- video / abertura ---------- */
+      .video-frame{
+        position:relative; border-radius:var(--radius); overflow:hidden;
+        border:1px solid var(--line); background:#07030b;
+        aspect-ratio:16/9; box-shadow:0 30px 70px rgba(0,0,0,.6);
+      }
+      .video-frame .scene{
+        position:absolute; inset:0; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; text-align:center; padding:26px;
+        background:
+          radial-gradient(80% 90% at 50% 0%, rgba(255,77,109,.22), transparent 60%),
+          linear-gradient(165deg, #241031, #0d0616 70%);
+      }
+      .play-btn{
+        width:86px; height:86px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
+        background:linear-gradient(135deg, #ff5c7a, #d6336c); color:#fff; cursor:pointer;
+        display:flex; align-items:center; justify-content:center;
+        box-shadow:0 0 0 10px rgba(255,77,109,.14), 0 18px 44px rgba(255,77,109,.45);
+        transition:transform .2s;
+      }
+      .play-btn:hover{ transform:scale(1.06); }
+      .play-btn svg{ width:34px; height:34px; margin-left:4px; }
+      .scene .vtitle{ font-family:var(--serif); font-size:clamp(1.3rem,5vw,1.8rem); font-weight:700; margin:20px 0 4px; }
+      .scene .vsub{ color:var(--muted); font-size:.95rem; margin:0; }
+      .type-line{
+        font-family:var(--serif); font-style:italic;
+        font-size:clamp(1.25rem, 5.4vw, 1.9rem); line-height:1.45; max-width:22ch;
+        min-height:3.2em; display:flex; align-items:center; justify-content:center;
+      }
+      .type-line .caret{ display:inline-block; width:3px; height:1em; background:var(--rose2); margin-left:3px; animation:blink .8s steps(1) infinite; vertical-align:-.12em; }
+      @keyframes blink{ 50%{ opacity:0; } }
+      .vprogress{ position:absolute; left:0; right:0; bottom:0; height:5px; background:rgba(255,255,255,.12); }
+      .vprogress i{ display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--rose2), var(--rose)); transition:width .3s linear; }
+      .vcontrols{
+        position:absolute; left:0; right:0; bottom:5px; padding:10px 16px;
+        display:flex; justify-content:space-between; align-items:center;
+        font-family:var(--mono); font-size:.72rem; color:rgba(255,255,255,.75); letter-spacing:.08em;
+      }
+      .hidden{ display:none !important; }
+
+      /* ---------- letter ---------- */
+      .letter{
+        background:linear-gradient(180deg, rgba(255,194,209,.05), rgba(255,194,209,.015));
+        border:1px solid var(--line); border-radius:var(--radius);
+        padding:38px 30px; margin-bottom:26px;
+      }
+      .letter p{ font-size:1.06rem; color:#f3e2ea; margin:0 0 1.15em; }
+      .letter p:last-child{ margin-bottom:0; }
+      .letter .drop::first-letter{
+        font-family:var(--serif); font-size:3.1em; float:left; line-height:.82;
+        padding:4px 10px 0 0; color:var(--rose);
+      }
+      .letter strong{ color:var(--rose2); }
+      /* carta longa final: leitura confortável no celular */
+      .letter-long{ padding:46px 36px 40px; }
+      .letter-long .letter-title{
+        font-family:var(--serif); font-weight:900; text-align:center;
+        font-size:clamp(1.75rem, 6.2vw, 2.35rem); line-height:1.25;
+        margin:0 0 34px; color:var(--cream);
+      }
+      .letter-long p{ font-size:1.09rem; line-height:1.9; margin:0 0 1.5em; color:#f6e7ee; }
+      .letter-long p.beat{
+        font-family:var(--serif); font-style:italic; text-align:center;
+        font-size:1.22rem; line-height:1.6; color:var(--rose-soft);
+        margin:1.9em auto; max-width:34ch;
+      }
+      .letter-long .divider{ margin:36px auto 26px; }
+      .letter-long p.sign-final{
+        font-family:var(--hand); font-size:2rem; line-height:1.35;
+        color:var(--rose2); text-align:right; margin:0;
+        transform:rotate(-1.5deg);
+      }
+      @media (max-width:480px){
+        .letter-long{ padding:36px 22px 32px; }
+        .letter-long p{ font-size:1.06rem; line-height:1.88; }
+        .letter-long p.sign-final{ font-size:1.8rem; }
+      }
+      .sign{
+        font-family:var(--hand); font-size:2rem; color:var(--rose2);
+        text-align:right; margin-top:8px; transform:rotate(-2deg);
+      }
+      .divider{ display:flex; align-items:center; gap:14px; margin:44px auto; max-width:420px; color:var(--rose); }
+      .divider::before,.divider::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--line), transparent); }
+      .reasons{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+      .reasons li{
+        display:flex; gap:14px; align-items:flex-start;
+        background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px;
+      }
+      .reasons .n{
+        font-family:var(--mono); font-weight:700; color:var(--gold);
+        background:rgba(242,200,121,.1); border:1px solid rgba(242,200,121,.25);
+        border-radius:10px; padding:3px 9px; font-size:.8rem; flex:none; margin-top:2px;
+      }
+      .reasons p{ margin:0; font-size:.99rem; }
+      .reasons p b{ color:var(--rose2); }
+
+      /* love meter */
+      .meter-box{ text-align:center; }
+      .meter-track{
+        height:26px; border-radius:999px; background:#0e0716; border:1px solid var(--line);
+        overflow:hidden; margin:18px 0 8px; position:relative;
+      }
+      .meter-fill{
+        height:100%; width:0%; border-radius:999px;
+        background:linear-gradient(90deg, var(--rose2), var(--rose), #d6336c);
+        transition:width .25s ease;
+      }
+      .meter-value{ font-family:var(--mono); font-weight:700; color:var(--rose2); font-size:1.05rem; min-height:1.5em; }
+      .btn-ghost{
+        background:transparent; color:var(--rose2); border:1.5px solid var(--rose);
+        box-shadow:none;
+      }
+      .btn-ghost:hover{ background:rgba(255,77,109,.12); }
+
+      /* ---------- games ---------- */
+      .game{
+        background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+        padding:28px 24px; margin-bottom:26px;
+      }
+      .game h3{ font-family:var(--serif); font-size:1.45rem; margin:0 0 6px; font-weight:700; }
+      .game h3 .gh{ color:var(--rose); }
+      .game .gdesc{ color:var(--muted); margin:0 0 20px; font-size:.95rem; }
+      .quiz-q{ font-weight:700; font-size:1.05rem; margin:0 0 14px; }
+      .quiz-opts{ display:grid; gap:10px; }
+      .quiz-opt{
+        text-align:left; background:#0e0716; color:var(--cream);
+        border:1.5px solid var(--line); border-radius:14px; padding:14px 16px;
+        font-family:var(--sans); font-size:.98rem; font-weight:600; cursor:pointer; min-height:52px;
+        transition:border-color .2s, background .2s, transform .15s;
+      }
+      .quiz-opt:hover{ border-color:var(--rose2); }
+      .quiz-opt.right{ border-color:#3ddc84; background:rgba(61,220,132,.12); }
+      .quiz-opt.wrong{ border-color:var(--rose); background:rgba(255,77,109,.12); }
+      .quiz-opt:disabled{ cursor:default; opacity:.92; }
+      .quiz-feedback{ min-height:1.6em; margin:14px 0 0; font-weight:700; color:var(--rose2); }
+      .quiz-progress{ font-family:var(--mono); font-size:.75rem; letter-spacing:.15em; color:var(--gold); margin-bottom:10px; }
+
+      .memory-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+      .mcard{
+        aspect-ratio:1; border-radius:14px; border:1.5px solid var(--line);
+        background:linear-gradient(150deg, var(--panel2), #160b21); color:var(--rose2);
+        font-size:clamp(1.3rem, 6vw, 1.8rem); cursor:pointer; min-height:56px;
+        display:flex; align-items:center; justify-content:center;
+        transition:transform .25s, background .25s, border-color .25s;
+        font-family:var(--serif);
+      }
+      .mcard .back{ color:var(--rose); font-size:1.1rem; }
+      .mcard.open{ background:rgba(255,77,109,.14); border-color:var(--rose); transform:rotateY(0); }
+      .mcard.done{ background:rgba(242,200,121,.14); border-color:var(--gold); color:var(--gold); cursor:default; }
+      .game-status{ font-weight:700; color:var(--rose2); min-height:1.6em; margin:14px 0 0; text-align:center; }
+      .game-foot{ display:flex; justify-content:center; margin-top:14px; }
+      .game-foot .btn{ min-height:46px; padding:10px 24px; font-size:.92rem; }
+
+      .catch-arena{
+        position:relative; height:300px; border-radius:16px; overflow:hidden;
+        background:radial-gradient(90% 100% at 50% 0%, rgba(255,77,109,.13), transparent 65%), #0e0716;
+        border:1px solid var(--line);
+      }
+      .catch-heart{
+        position:absolute; border:none; background:none; cursor:pointer; color:var(--rose);
+        line-height:1; padding:6px; min-height:44px; min-width:44px;
+        display:flex; align-items:center; justify-content:center;
+        animation:pop .25s ease; filter:drop-shadow(0 0 10px rgba(255,77,109,.6));
+      }
+      .catch-heart.fake{ color:#5b4763; filter:none; }
+      @keyframes pop{ from{ transform:scale(.4);} to{ transform:scale(1);} }
+      .catch-hud{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:.85rem; color:var(--gold); margin-bottom:12px; }
+
+      /* ---------- proposal ---------- */
+      #pedido{ padding-bottom:30px; }
+      .proposal-box{
+        text-align:center; background:linear-gradient(170deg, var(--panel2), var(--panel));
+        border:1px solid var(--line); border-radius:28px; padding:44px 26px 40px;
+        box-shadow:0 30px 80px rgba(0,0,0,.5);
+      }
+      .proposal-box .big-heart{ font-size:56px; color:var(--rose); animation:beat 1.6s ease-in-out infinite; display:inline-block; filter:drop-shadow(0 0 20px rgba(255,77,109,.6)); }
+      .proposal-box h2{ font-family:var(--serif); font-weight:900; font-size:clamp(1.8rem, 6.5vw, 2.6rem); line-height:1.15; margin:16px 0 10px; }
+      .proposal-box h2 em{ color:var(--rose2); font-style:italic; }
+      .proposal-box p{ color:var(--muted); margin:0 auto 8px; max-width:44ch; }
+      .btn-zone{ position:relative; height:190px; margin-top:14px; }
+      .btn-zone .btn{ position:absolute; min-width:150px; }
+      #btn-sim{ left:calc(50% - 165px); top:64px; width:160px; }
+      #btn-nao{
+        left:calc(50% + 5px); top:64px; width:160px;
+        background:#2a1a38; color:#e9d8f2; border:1.5px solid rgba(255,255,255,.16);
+        transition:left .28s cubic-bezier(.3,1.4,.5,1), top .28s cubic-bezier(.3,1.4,.5,1), background .3s, color .3s;
+      }
+      #btn-nao.sure{
+        background:linear-gradient(135deg, #ff5c7a, #d6336c); color:#fff; border:none;
+        box-shadow:0 12px 32px rgba(255,77,109,.4);
+      }
+      .flee-msg{ min-height:1.6em; font-family:var(--hand); font-size:1.45rem; color:var(--rose2); margin-top:6px; }
+
+      /* ---------- anel de partículas (surpresa) ---------- */
+      .momo-scene{
+        position:relative; width:100%; height:clamp(420px, 70svh, 530px);
+        overflow:hidden; border-radius:20px; border:1px solid var(--line);
+        background:radial-gradient(ellipse at 50% 43%, #171725 0%, #090910 40%, #020204 78%);
+        margin-bottom:6px;
+      }
+      .momo-canvas{ display:block; width:100%; height:100%; touch-action:pan-y; }
+      .momo-caption{
+        position:absolute; left:16px; right:16px; bottom:4%; text-align:center;
+        pointer-events:none; text-shadow:0 0 18px rgba(255,255,255,.45);
+        opacity:1;
+      }
+      .momo-caption span{ font:10px/1.5 Arial, sans-serif; letter-spacing:.42em; color:#c8c8d6; }
+      .momo-caption .her-name{
+        margin:10px 0 0; font-family:Georgia, "Times New Roman", serif;
+        font-size:clamp(20px, 5.4vw, 34px); line-height:1.25; letter-spacing:.16em; color:#fff;
+      }
+      .momo-caption .her-name i{ font-style:normal; color:#dceaff; margin-left:5px; }
+
+      /* locked sections */
+      .locked{ position:relative; }
+      .locked .lock-veil{
+        position:absolute; inset:0; z-index:5; border-radius:var(--radius);
+        background:rgba(10,4,15,.55); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+        text-align:center; padding:20px;
+      }
+      .lock-veil .lk{ font-size:34px; color:var(--rose2); }
+      .lock-veil p{ margin:0; font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--rose-soft); }
+      .lock-veil small{ color:var(--muted); }
+
+      /* ---------- celebration overlay ---------- */
+      #celebration{
+        position:fixed; inset:0; z-index:80; background:#07030c;
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        padding:24px; text-align:center;
+      }
+      #love-heart-canvas{
+        display:block; width:min(88vw, 560px); height:min(50svh, 500px);
+        margin:0 auto;
+      }
+      /* ---------- cenas de arte em texto (rosa, coração vermelho, mãos) ---------- */
+      .art-block{ margin:0 auto 10px; }
+      .art-scene{
+        position:relative; overflow:hidden; border-radius:var(--radius);
+        border:1px solid rgba(255,143,171,.22); background:#000;
+        box-shadow:0 30px 70px rgba(0,0,0,.65);
+      }
+      .art-scene canvas{ display:block; width:100%; height:100%; }
+      .art-rose{ aspect-ratio:400 / 520; max-height:76svh; margin:0 auto; }
+      .art-redheart{ aspect-ratio:400 / 440; max-height:74svh; margin:0 auto; }
+      .art-hands{ aspect-ratio:440 / 480; max-height:74svh; margin:0 auto; }
+      .art-caption{
+        text-align:center; font-family:var(--hand); font-size:1.38rem;
+        color:var(--rose2); margin:16px auto 4px; max-width:44ch; line-height:1.35;
+      }
+      .love-caption{
+        font-family:var(--hand); font-size:1.45rem; color:var(--rose2);
+        margin:14px auto 0; max-width:42ch; line-height:1.35;
+      }
+      #celebration h2{
+        font-family:var(--serif); font-weight:900; font-size:clamp(2.4rem, 10vw, 4rem);
+        margin:10px 0 6px; color:#fff; letter-spacing:.01em;
+        text-shadow:0 0 34px rgba(255,77,109,.75);
+      }
+      #celebration p{ color:var(--rose-soft); margin:0 0 26px; font-size:1.05rem; }
+      .burst-heart{ position:fixed; z-index:90; pointer-events:none; color:var(--rose); line-height:1; }
+
+      footer{ padding:60px 20px 90px; text-align:center; position:relative; z-index:1; }
+      footer .fh{ color:var(--rose); font-size:26px; animation:beat 1.6s ease-in-out infinite; display:inline-block; }
+      footer p{ color:var(--muted); font-family:var(--hand); font-size:1.5rem; margin:10px 0 0; }
+
+      @media (max-width:480px){
+        #btn-sim{ left:calc(50% - 158px); width:150px; }
+        #btn-nao{ width:150px; }
+        .letter{ padding:30px 22px; }
+        .game{ padding:24px 18px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        #hearts-bg span, .gate-heart, .proposal-box .big-heart, #topbar .th, footer .fh{ animation:none !important; }
+        .reveal{ opacity:1; transform:none; transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div id="hearts-bg" aria-hidden="true"></div>
+
+    <div id="topbar" aria-hidden="true"><span class="th">♥</span> Para Ana Clara, com todo o meu amor <span class="th">♥</span></div>
+
+    <!-- ================= GATE ================= -->
+    <div id="gate">
+      <div class="gate-card" id="gate-card">
+        <span class="gate-heart">♥</span>
+        <h1>Tem uma cartinha<br /><em>esperando por você</em></h1>
+        <p>Mas antes… preciso ter certeza de que é você, a dona do meu coração, quem está abrindo.</p>
+        <form id="gate-form" novalidate>
+          <label for="gate-input">Qual é o seu nome?</label>
+          <input id="gate-input" type="text" autocomplete="name" placeholder="Escreva seu nome aqui…" />
+          <div class="gate-error" id="gate-error" role="alert"></div>
+          <button class="btn btn-rose" type="submit">Confirmar ♥</button>
+        </form>
+        <div class="gate-hint">feita à mão, com muito amor, só pra você</div>
+      </div>
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <main id="main" class="hidden">
+      <div class="wrap">
+
+        <!-- ROSA DE TEXTO: envelope "pra você" que vira uma rosa de letrinhas -->
+        <section id="rosa" style="padding-top:44px;">
+          <p class="kicker">Pra começar</p>
+          <h2 class="title">Uma rosa feita<br />de <em>palavras</em></h2>
+          <p class="sub">Olha com calma, meu amor: cada letrinha vai se juntar pra te entregar uma flor.</p>
+          <div class="art-block">
+            <div class="art-scene art-rose" role="img" aria-label="Envelope feito de letras que se transforma numa rosa vermelha feita de palavras, com caule e folhas de texto">
+              <canvas id="rose-canvas" aria-hidden="true"></canvas>
+            </div>
+            <p class="art-caption">pra você, Ana Clara — a flor mais bonita que eu já vi</p>
+          </div>
+        </section>
+
+        <!-- ABERTURA / VÍDEO -->
+        <section id="abertura">
+          <p class="kicker">Antes de tudo</p>
+          <h2 class="title">Uma abertura <em>pra você</em></h2>
+          <p class="sub">Aperta o play, meu amor. Gravei essas palavras no coração muito antes de existirem aqui.</p>
+          <div class="video-frame reveal in">
+            <div class="scene" id="scene-idle">
+              <button class="play-btn" id="play-btn" aria-label="Reproduzir a abertura">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </button>
+              <p class="vtitle">Para Ana Clara Lira da Silva</p>
+              <p class="vsub">uma mensagem de abertura, do fundo do meu coração</p>
+            </div>
+            <div class="scene hidden" id="scene-playing">
+              <div class="type-line"><span id="type-text"></span><span class="caret"></span></div>
+            </div>
+            <div class="vcontrols"><span id="v-time">00:00</span><span>♥ PARA VOCÊ ♥</span></div>
+            <div class="vprogress"><i id="v-bar"></i></div>
+          </div>
+          <div style="text-align:center; margin-top:26px;">
+            <button class="btn btn-ghost" id="btn-continuar">Continuar para a surpresa ♥</button>
+          </div>
+        </section>
+
+        <!-- PEDIDO -->
+        <section id="pedido">
+          <div class="proposal-box">
+            <div class="momo-scene" id="momo-scene" role="img" aria-label="Anel de diamante formado por partículas de luz prateadas">
+              <canvas class="momo-canvas" id="momo-canvas" aria-hidden="true"></canvas>
+              <div class="momo-caption" aria-hidden="true">
+                <span>UMA SURPRESA PARA</span>
+                <p class="her-name">ANA CLARA LIRA <i>✦</i></p>
+              </div>
+            </div>
+            <h2>Ana Clara,<br />você aceita <em>namorar comigo?</em></h2>
+            <p>Eu ensaiei esse momento mil vezes na minha cabeça. Agora ele é real — e a resposta eu só quero ouvir de você.</p>
+            <div class="btn-zone" id="btn-zone">
+              <button class="btn btn-rose" id="btn-sim">Sim ♥</button>
+              <button class="btn" id="btn-nao">Não</button>
+            </div>
+            <div class="flee-msg" id="flee-msg"></div>
+          </div>
+        </section>
+
+        <!-- CARTA -->
+        <div id="letter-zone" class="locked" style="margin-top:104px;">
+          <div class="lock-veil" id="letter-veil">
+            <span class="lk">♥</span>
+            <p>A cartinha se abre depois do seu “sim”…</p>
+            <small>ela tem metros e metros de amor esperando por você</small>
+          </div>
+          <section id="carta" style="padding-top:10px;">
+            <p class="kicker">A cartinha</p>
+            <h2 class="title">Metros e metros<br />de <em>eu te amo</em></h2>
+            <p class="sub">Vai descendo devagar, meu amor. Cada pedacinho dessa página foi pensado em você.</p>
+
+            <!-- CORAÇÃO VERMELHO DE FRASES em muitas línguas -->
+            <div class="art-block" style="margin-bottom:64px;">
+              <div class="art-scene art-redheart" role="img" aria-label="Coração vermelho grande formado pelas palavras eu te amo em muitas línguas e alfabetos">
+                <canvas id="redheart-canvas" aria-hidden="true"></canvas>
+              </div>
+              <p class="art-caption">em qualquer língua, em qualquer alfabeto: eu te amo</p>
+            </div>
+
+            <article class="letter letter-long" aria-label="Carta de Izaac para Ana Clara">
+              <h3 class="letter-title">Para você, minha Ana Clara. ❤️</h3>
+              <p class="drop">Eu nem sei muito bem por onde começar. São tantas coisas que gostaria de te dizer, tantos sentimentos, tantas lembranças e tantos detalhes que guardo comigo, que às vezes parece impossível colocar tudo em palavras. Mas quero tentar. Quero que você consiga entender, pelo menos um pouquinho, tudo aquilo que sinto por você e o quanto você significa para mim.</p>
+              <p>Engraçado pensar em como tudo começou, né? Eu lembro de quando uma amiga minha me mostrou uma foto sua e comentou que você estava interessada em um amigo meu. Quando olhei para aquela foto, a primeira coisa que pensei foi o quanto você era bonita. Lembro de pensar que deveria ser o contrário, que eu queria estar no lugar dele, que queria ser eu a pessoa por quem você estava interessada.</p>
+              <p>Naquela época, parecia algo tão distante. Eu olhava para a situação e pensava que nunca aconteceria, que não existia possibilidade de uma menina como você acabar comigo. Mal sabia eu que, algum tempo depois, estaria aqui escrevendo tudo isso para você.</p>
+              <p class="beat">E, nossa, ainda bem que a vida me surpreendeu.</p>
+              <p>Desde que você apareceu, muita coisa mudou. Você me trouxe felicidade, companhia e a sensação de não estar tão sozinho. Comecei a pensar mais no futuro, a ter mais vontade de cuidar de mim e a imaginar tantas coisas que gostaria de viver.</p>
+              <p>Mas também descobri um lado meu que talvez nem conhecesse. Fiquei mais vulnerável, mais sensível e passei a ter medos que antes não tinha. Medo de te perder, de fazer alguma coisa errada, de não ser suficiente, de um dia a vida acabar levando você para longe de mim. Acho que, quando alguém se torna tão importante, a possibilidade de perder essa pessoa também passa a assustar.</p>
+              <p>Mas não quero que você entenda isso como um peso. Quero que entenda como uma demonstração do quanto você se tornou especial para mim. Não sei o que o futuro reserva, não tenho como prever todos os acontecimentos da vida, mas sei que quero fazer o possível para que a nossa história seja bonita.</p>
+              <p>E existem tantas lembranças que guardo com um carinho enorme...</p>
+              <p>Uma delas é aquele dia em que estávamos fazendo as perguntas do livro da Suelen. Lembro de você deitada no meu colo enquanto conversávamos sobre os personagens, de eu perguntar quem você achava que eu seria e de você falar do Jake Peralta, de Brooklyn Nine-Nine. Mas, principalmente, lembro de quando você disse que me amava. Foi algo tão espontâneo, tão inesperado, que fiquei muito feliz. Talvez você nem tenha percebido o quanto aquele momento significou para mim.</p>
+              <p>Também nunca vou esquecer nosso primeiro beijo. Sabe uma coisa que talvez você não saiba? Sempre que a gente parava de se beijar, eu olhava para sua boca. Não era por qualquer outro motivo. Eu queria ver seu sorriso. Aquele sorriso envergonhado que você dava, diferente de todos os outros, que parecia surgir sem você nem querer demonstrar. Eu simplesmente adorava aquilo.</p>
+              <p>Lembro de voltar para a sala naquele dia completamente feliz, sorrindo sem conseguir disfarçar. Até a Júlia percebeu que tinha acontecido alguma coisa. Eu estava tão feliz que mal conseguia esconder.</p>
+              <p>Também guardo com muito carinho aquele dia em que fomos estudar juntos. Lembro de estarmos sentados no banco, de você segurar minha mão e de eu ficar pensando no quanto estava feliz com aquilo. Lembro de ver você tirando uma foto e fingir que não tinha percebido, porque queria muito aquela foto, mas estava com vergonha de pedir.</p>
+              <p>Lembro de querer colocar meu braço no seu ombro, mas ficar criando coragem na minha cabeça. E você acabou fazendo isso. Depois, quando estávamos juntos na Uva, lembro de querer colocar a mão na sua coxa, de querer demonstrar meu carinho e de finalmente conseguir. Mais tarde, na biblioteca, eu só queria virar e dar um beijo na sua bochecha. Mas, antes que eu conseguisse tomar coragem, você fez isso primeiro.</p>
+              <p>São pequenos momentos, eu sei. Talvez, para você, alguns deles nem tenham sido tão marcantes. Mas, para mim, foram enormes. Porque, em cada um deles, eu sentia que aquilo que eu queria demonstrar também era correspondido por você.</p>
+              <p>E fico imaginando quantas outras vezes deixei de fazer alguma coisa por vergonha, sem saber que você talvez também quisesse. Quero perder um pouquinho dessa vergonha e aproveitar mais cada oportunidade de demonstrar o que sinto por você.</p>
+              <p>E falando em pequenas coisas, existem tantas coisas suas que me deixam bobo...</p>
+              <p>Eu gosto quando você me chama de bobão. Gosto quando deita no meu colo, quando segura minha mão e quando me dá atenção mesmo estando conversando com outras pessoas. Gosto até daquela mania completamente aleatória de colocar o dedo no meu ouvido. Nunca imaginei que uma coisa dessas fosse me deixar feliz, mas olha só, você conseguiu.</p>
+              <p>Gosto de quando você me dá um selinho e, principalmente, de quando consigo ver aquele seu sorriso depois. Acho que você já percebeu que gosto muito de olhar para você. E não é exagero quando digo que seu sorriso é uma das minhas coisas favoritas no mundo.</p>
+              <p>Eu amo aquele sorriso que aparece quando você fica envergonhada, aquele que você parece tentar esconder, mas não consegue. Às vezes, só de lembrar dele, já fico sorrindo sozinho.</p>
+              <p>E também adoro nossas brincadeiras, nossas provocações e quando um fala que o outro está odiando ele. Gosto dessas pequenas coisas que são nossas, que talvez não façam sentido para mais ninguém, mas que acabam tornando nossos momentos tão especiais.</p>
+              <p class="beat">Mas não é apenas por essas coisas que eu admiro você.</p>
+              <p>Eu admiro sua força de vontade, sua dedicação, sua inteligência e o quanto você se esforça para conseguir aquilo que deseja. Admiro a maneira como você gosta de crianças, como se preocupa com as pessoas e como está sempre disposta a ajudar. Admiro sua responsabilidade, sua sinceridade e sua facilidade de conquistar as pessoas.</p>
+              <p>E sabe uma coisa que acho muito bonitinha? Seu jeito de fazer as coisas. Quando está estudando ou fazendo algum trabalho, tudo precisa estar organizado, com as cores certas, bonitinho e do seu jeito. Eu posso até brincar com você por causa disso, mas, no fundo, adoro observar esses detalhes.</p>
+              <p>Admiro sua força, inclusive aquela que talvez você mesma não perceba. Sei que sua história tem momentos difíceis e que nem tudo foi fácil para você. Mas admiro a menina que você é hoje, tudo que enfrentou e a pessoa que continua construindo.</p>
+              <p>E quero que você saiba que não amo somente suas qualidades. Não amo apenas seu cabelo, seus olhos, seu sorriso ou sua aparência. Eu amo você por inteiro. Amo suas manias, suas peculiaridades, seus jeitos, suas imperfeições e até aquelas coisinhas que você talvez não goste tanto em si mesma.</p>
+              <p>Porque suas imperfeições também fazem parte de você. Assim como as minhas fazem parte de mim. Não quero uma pessoa perfeita, quero você. Com tudo aquilo que te torna única.</p>
+              <p>E, falando em futuro, nossa... Existem tantas coisas que quero viver com você.</p>
+              <p>Quero viajar para vários lugares ao seu lado. Quero conhecer a Índia com você, conhecer os lugares que você sempre teve vontade de visitar e descobrir tantos outros juntos. Quero ter condições de te proporcionar experiências incríveis, realizar seus desejos e ajudar a transformar seus sonhos em realidade.</p>
+              <p>Quero acompanhar sua caminhada até a medicina, comemorar suas conquistas e estar ao seu lado nos momentos em que as coisas parecerem difíceis. Quero te incentivar, te apoiar e fazer o que estiver ao meu alcance para que você consiga chegar onde deseja.</p>
+              <p>Quero ir à academia com você, cuidar da nossa saúde, ficar mais forte e ver você conquistando seus objetivos também. E, sim, quero continuar te achando gostosa, mesmo quando você ficar ainda mais gostosona.</p>
+              <p>Quero ir com você para um chalé, passar dias juntinhos, esquecer um pouquinho do mundo e aproveitar nossa companhia. Quero dançar com você na chuva, brincar, rir, te beijar e depois voltar para um lugar quentinho, com aquela iluminação amarela, sentindo o cheirinho das plantas e das flores.</p>
+              <p>Quero viver momentos simples que, daqui a muitos anos, se tornem lembranças enormes.</p>
+              <p>Quero ter uma menina com você. Quero construir uma família, ter uma casa cheia de histórias, compartilhar nossas conquistas e descobrir como é viver uma vida inteira ao lado de alguém que amo tanto.</p>
+              <p>Talvez pareçam muitos planos, e são mesmo. Mas é que, quando penso em coisas que gostaria de viver, você aparece em quase todas elas.</p>
+              <p>Existem músicas que também me fazem pensar em você. Vienna, do Billy Joel, The Love, do Gabi e Pelé MilFlows, e Preciso Dizer Que Te Amo são algumas delas. Às vezes, escuto uma música e, sem nem perceber, minha cabeça vai parar em você. É engraçado como algumas melodias acabam ganhando um significado completamente diferente depois que conhecemos alguém especial.</p>
+              <p>E acho que existe uma coisa que quero que você entenda acima de todas as outras.</p>
+              <p>Eu não preciso que você faça alguma coisa extraordinária para ter motivos para gostar de você. Não preciso que você esteja sempre sorrindo, que esteja sempre bem ou que esteja fazendo alguma coisa por mim.</p>
+              <p class="beat">Eu gosto de você simplesmente por ser você.</p>
+              <p>Gosto de saber que existem pessoas como você no mundo. Pessoas boas, dedicadas, esforçadas, que se importam com os outros e que conseguem tornar os dias de alguém melhores simplesmente por existirem.</p>
+              <p class="beat">E sou muito feliz por ter conhecido justamente você.</p>
+              <p>Existem bilhões de pessoas no mundo. Pessoas com olhos parecidos com os seus, cabelos parecidos com os seus, características que talvez me lembrem você. Mas nenhuma delas é você. Porque não é uma característica isolada que faz você ser especial. É o conjunto de tudo. É sua aparência, sua personalidade, seu coração, suas manias, suas histórias, suas qualidades e até suas imperfeições.</p>
+              <p>É tudo aquilo que você é e tudo aquilo que vivemos juntos.</p>
+              <p>Você é minha luz. Às vezes, penso que existem pessoas que chegam à nossa vida e fazem as coisas parecerem um pouquinho mais bonitas. Você é assim para mim. É como se trouxesse novas cores para os meus dias. E, mesmo quando estou em um daqueles momentos em que minha cabeça parece estar contra mim, conversar com você consegue deixar tudo um pouco mais leve.</p>
+              <p>Não sei explicar completamente como você consegue fazer isso. Sei apenas que gosto de estar com você, gosto de conversar com você e gosto da pessoa que sou quando estamos juntos.</p>
+              <p>Cada encontro nosso parece me devolver um pedacinho de alguma coisa que eu nem sabia que tinha perdido.</p>
+              <p class="beat">E quero continuar vivendo isso.</p>
+              <p>Não posso prometer que nunca teremos problemas. Não posso prometer que todos os dias serão perfeitos, que nunca vamos discordar ou que nunca vamos magoar um ao outro sem querer. Mas posso prometer que quero aprender, melhorar e evoluir. Quero ouvir você quando alguma coisa te incomodar, reconhecer meus erros e fazer minha parte para que a gente consiga resolver as coisas.</p>
+              <p>Prometo minha lealdade, meu respeito, meu carinho e minha vontade de continuar escolhendo você. Prometo estar ao seu lado nas conquistas e também nos dias difíceis. Quero ser alguém em quem você possa confiar, alguém com quem possa dividir seus medos, seus sonhos e até aqueles pensamentos aleatórios que aparecem do nada.</p>
+              <p>Quero que você se sinta amada. Não apenas quando receber flores, presentes ou declarações bonitas, mas também nos dias comuns. Nos dias em que estivermos cansados, nos dias em que não tivermos nada especial para fazer e nos dias em que simplesmente estivermos deitados, juntinhos, aproveitando a companhia um do outro.</p>
+              <p>Porque meu amor por você não depende de ocasiões especiais.</p>
+              <p>E, se existe alguma coisa que eu gostaria que você nunca esquecesse, é que meu amor por você é imensurável. Não sei se essa palavra consegue expressar tudo, mas é a que encontro para tentar explicar um sentimento que parece não ter tamanho.</p>
+              <p>Eu poderia escrever páginas e páginas, passar horas tentando encontrar as palavras mais bonitas, mas ainda assim sentiria que falta alguma coisa. Porque não importa quantas palavras eu use, nenhuma delas parece suficiente para explicar tudo que sinto.</p>
+              <p>Eu faria muitas coisas por você. Faria o possível para te ver feliz, para te apoiar e para te ajudar a realizar seus sonhos. Quero cuidar de você, mas também quero que você saiba que pode ser você mesma comigo. Não precisa esconder seus medos, fingir estar bem ou tentar ser alguém diferente.</p>
+              <p class="beat">Quero amar todas as suas versões.</p>
+              <p>E, se um dia você estiver lendo isso daqui a vinte anos, espero que sorria. Espero que se lembre de nós, das nossas primeiras conversas, dos nossos primeiros beijos, das nossas brincadeiras e de todos os momentos que ainda vamos construir.</p>
+              <p>Espero que, independentemente de onde a vida tenha nos levado, você nunca duvide de que foi amada.</p>
+              <p>Que nunca olhe para trás pensando que ninguém te amou de verdade. Que nunca se esqueça de que existiu alguém que olhou para você entre bilhões de pessoas e pensou: é ela.</p>
+              <p>E, se algum dia você esquecer o quanto é especial, espero que estas palavras consigam te lembrar.</p>
+              <p>Porque, entre tantas pessoas que eu poderia conhecer, tantos caminhos que poderia seguir e tantas histórias que poderia viver, eu quero que a minha tenha você.</p>
+              <p>Eu não sei exatamente como será nosso futuro. Mas sei que, se depender de mim, quero que ele tenha muitos capítulos nossos.</p>
+              <p class="beat">E, para terminar, queria te dizer uma coisa:</p>
+              <p>Eu te amo, Ana Clara. Amo seu sorriso, sua voz, seu jeito, seu coração, suas manias, sua personalidade e tudo aquilo que faz você ser quem é. Amo as lembranças que já construímos e todas as que ainda quero construir. Amo você nos detalhes, nas pequenas coisas e até naqueles momentos em que talvez nem perceba que estou te admirando.</p>
+              <p>Você é uma das coisas mais bonitas que aconteceram na minha vida.</p>
+              <p>E eu espero ter a oportunidade de passar muito, muito tempo te mostrando isso.</p>
+              <div class="divider" aria-hidden="true">♥</div>
+              <p class="sign-final">Com todo o amor que existe em mim, do seu bobão. ❤️</p>
+            </article>
+
+            <div class="letter meter-box reveal">
+              <h3 style="font-family:var(--serif); font-size:1.4rem; margin:0 0 4px;">O medidor oficial do meu amor</h3>
+              <p style="color:var(--muted); margin:0;">Cientistas tentaram medir. Aperta o botão e veja o que aconteceu:</p>
+              <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+              <div class="meter-value" id="meter-value">0%</div>
+              <button class="btn btn-rose" id="meter-btn" style="width:auto; margin-top:12px;">Medir meu amor ♥</button>
+            </div>
+          </section>
+
+          <!-- MÃOS ASCII segurando um coração: fechamento da carta -->
+          <section id="maos" style="padding-top:96px;">
+            <p class="kicker">Antes de brincar</p>
+            <h2 class="title">Meu coração,<br /><em>nas suas mãos</em></h2>
+            <p class="sub">Ele sempre esteve aí, meu amor. Só faltava eu te mostrar desenhado, pontinho por pontinho.</p>
+            <div class="art-block">
+              <div class="art-scene art-hands" role="img" aria-label="Duas mãos abertas desenhadas com pontinhos brancos segurando fios que formam um coração no centro">
+                <canvas id="hands-canvas" aria-hidden="true"></canvas>
+              </div>
+              <p class="art-caption">cuida dele pra mim? ele é todinho seu</p>
+            </div>
+          </section>
+
+          <!-- JOGOS -->
+          <section id="jogos">
+            <p class="kicker">Hora de brincar</p>
+            <h2 class="title">Joguinhos <em>do nosso amor</em></h2>
+            <p class="sub">Porque amar você também é a minha diversão favorita. Três joguinhos feitos pra gente:</p>
+
+            <div class="game reveal">
+              <h3><span class="gh">♥</span> Quiz do casal</h3>
+              <p class="gdesc">Cinco perguntinhas sobre nós dois. Será que você conhece o tamanho desse amor?</p>
+              <div class="quiz-progress" id="quiz-progress">PERGUNTA 1 DE 5</div>
+              <p class="quiz-q" id="quiz-q"></p>
+              <div class="quiz-opts" id="quiz-opts"></div>
+              <p class="quiz-feedback" id="quiz-feedback"></p>
+              <div class="game-foot hidden" id="quiz-foot"><button class="btn btn-ghost" id="quiz-restart">Jogar de novo</button></div>
+            </div>
+
+            <div class="game reveal">
+              <h3><span class="gh">♥</span> Memória do amor</h3>
+              <p class="gdesc">Encontre todos os pares escondidos. Cada par é uma coisinha que eu amo em nós.</p>
+              <div class="memory-grid" id="memory-grid"></div>
+              <p class="game-status" id="memory-status">Toque numa carta para começar…</p>
+              <div class="game-foot"><button class="btn btn-ghost" id="memory-restart">Embaralhar de novo</button></div>
+            </div>
+
+            <div class="game reveal">
+              <h3><span class="gh">♥</span> Caça-corações</h3>
+              <p class="gdesc">Em 20 segundos, pegue o máximo de corações vermelhos que conseguir. Cuidado: os corações apagados não valem nada!</p>
+              <div class="catch-hud"><span>Corações: <b id="catch-score">0</b></span><span>Tempo: <b id="catch-time">20</b>s</span></div>
+              <div class="catch-arena" id="catch-arena"></div>
+              <p class="game-status" id="catch-status">Pronta pra caçar meu coração?</p>
+              <div class="game-foot"><button class="btn btn-rose" id="catch-start" style="width:auto;">Começar ♥</button></div>
+            </div>
+          </section>
+
+          <section id="final" style="padding-bottom:20px;">
+            <article class="letter reveal" style="text-align:center;">
+              <p style="font-family:var(--serif); font-size:1.35rem; font-style:italic;">“E de todas as escolhas que eu já fiz na vida, a melhor delas sempre vai ser a de te amar — hoje, amanhã e em todos os dias que ainda vêm.”</p>
+              <p style="margin:0;">Ana Clara Lira da Silva, obrigado por existir, por me escolher e por fazer o meu coração bater desse jeito. Essa cartinha pode até ter fim…</p>
+              <p style="font-family:var(--hand); font-size:2rem; color:var(--rose2); margin:6px 0 0;">…mas o meu amor por você, nunca. ♥</p>
+            </article>
+          </section>
+        </div>
+      </div>
+
+      <footer>
+        <span class="fh">♥</span>
+        <p>feito com todo o amor do mundo, só pra você</p>
+      </footer>
+    </main>
+
+    <!-- ================= CELEBRATION ================= -->
+    <div id="celebration" class="hidden">
+      <canvas id="love-heart-canvas" role="img" aria-label="Coração formado só pelas palavras eu te amo escritas em 114 línguas, em rosa cromado brilhante"></canvas>
+      <p class="love-caption">“Eu te amo” em 114 línguas — porque em qualquer idioma, a resposta é você.</p>
+      <h2>EU TE AMO!</h2>
+      <p>Você disse sim! Agora desce comigo — tem uma cartinha de metros te esperando…</p>
+      <button class="btn btn-rose" id="btn-ver-carta" style="width:auto;">Ver a cartinha</button>
+    </div>
+
+    <script>
+      /* ============================================================
+         Arte em texto, recriada em código próprio a partir dos vídeos:
+         1) envelope de letrinhas que vira uma rosa vermelha de palavras
+         2) coração vermelho formado por "eu te amo" em muitas línguas
+         3) mãos de pontinhos segurando fios que formam um coração
+         + coração da celebração (rosa cromado, 114 línguas)
+         Performance primeiro: poucas partículas, FPS limitado,
+         DPR baixo no celular, pausa fora da tela, forma final
+         estática com prefers-reduced-motion.
+         ============================================================ */
+      (function(){
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var TAU = Math.PI * 2;
+        function rand(a, b){ return a + Math.random() * (b - a); }
+        function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+        function smooth(v){ v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+        function lerp(a, b, t){ return a + (b - a) * t; }
+
+        /* "Eu te amo" em 114 línguas */
+        var PHRASES = [
+            "I love you", "Eu te amo", "Te amo", "Je t'aime", "Ti amo", "Ich liebe dich",
+            "Ik hou van jou", "Я тебя люблю", "愛してる", "사랑해", "我爱你", "أحبك",
+            "मैं तुमसे प्यार करता हूँ", "Seni seviyorum", "Kocham cię", "Jag älskar dig",
+            "Jeg elsker deg", "Jeg elsker dig", "Rakastan sinua", "Σ' αγαπώ", "אני אוהב אותך",
+            "ฉันรักคุณ", "Tôi yêu bạn", "Aku cinta kamu", "Mahal kita", "Nakupenda",
+            "Ngiyakuthanda", "Mo nifẹ rẹ", "A hụrụ m gị n'anya", "እወድሻለሁ",
+            "আমি তোমাকে ভালোবাসি", "நான் உன்னை காதலிக்கிறேன்", "నేను నిన్ను ప్రేమిస్తున్నాను",
+            "मी तुझ्यावर प्रेम करतो", "میں تم سے محبت کرتا ہوں", "دوستت دارم", "Я тебе кохаю",
+            "Te iubesc", "Szeretlek", "Miluji tě", "Ľúbim ťa", "Обичам те", "Волим те",
+            "Volim te", "Ljubim te", "Aš tave myliu", "Es tevi mīlu", "Ma armastan sind",
+            "Ég elska þig", "Is breá liom tú", "Rwy'n dy garu di", "Tha gaol agam ort",
+            "Maite zaitut", "T'estimo", "Quérote", "Te dua", "Те сакам", "მიყვარხარ",
+            "Ես սիրում եմ քեզ", "Səni sevirəm", "Мен сені сүйемін", "Men seni sevaman",
+            "Би чамд хайртай", "म तिमीलाई माया गर्छु", "මම ඔයාට ආදරෙයි", "ខ្ញុំស្រលាញ់អ្នក",
+            "ຂ້ອຍຮັກເຈົ້າ", "ငါမင်းကိုချစ်တယ်", "ང་ཁྱོད་ལ་དགའ་པོ་ཡོད་པ་ཡིན", "Aroha ahau ki a koe",
+            "Aloha wau ia ʻoe", "Ou te alofa ia te oe", "Mi amas vin", "Ego te amo",
+            "Munakuyki", "Rohayhu", "Nimitztlazohtla", "ᓇᒡᓕᒋᕙᒋᑦ", "Ayóó ánóshní",
+            "Mwen renmen ou", "Inħobbok", "Ech hunn dech gär", "Eg elski teg", "Я цябе кахаю",
+            "Ti amu", "Ik hâld fan dy", "איך האָב דיך ליב", "Ez hej te dikim", "Waan ku jeclahay",
+            "Sin jaalladha", "Ndinokuda", "Ndiyakuthanda", "Ke a o rata", "Tiako ianao",
+            "Nalingi yo", "Ndakukunda", "Nkwagala", "Ndimakukonda", "Saya sayang awak",
+            "زه تاسو سره مینه لرم", "مان توهان سان پيار ڪريان ٿو", "હું તને પ્રેમ કરું છું",
+            "ਮੈਂ ਤੁਹਾਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+            "ମୁଁ ତୁମକୁ ଭଲ ପାଏ", "মই তোমাক ভাল পাওঁ", "Ман туро дӯст медорам", "Мен сени сүйөм",
+            "Мин сине яратам", "Au domoni iko", "Ua here au ia 'oe", "ʻOfa atu", "የፍቅርየይ ኢየ"
+          ];
+
+        function insideHeart(x, y){
+          var v = x * x + y * y - 1;
+          return v * v * v - x * x * y * y * y <= 0;
+        }
+        /* pontos do contorno (curva paramétrica clássica do coração),
+           usados só para ordenar o aparecimento: contorno primeiro */
+        var BOUNDARY = [];
+        for (var bi = 0; bi < 140; bi++){
+          var bt = (bi / 140) * TAU, bs = Math.sin(bt);
+          BOUNDARY.push([
+            1.28 * bs * bs * bs,
+            1.32 * ((13 * Math.cos(bt) - 5 * Math.cos(2 * bt) - 2 * Math.cos(3 * bt) - Math.cos(4 * bt)) / 17) + 0.04
+          ]);
+        }
+        function distToBoundary(x, y){
+          var best = 1e9;
+          for (var i = 0; i < BOUNDARY.length; i++){
+            var dx = x - BOUNDARY[i][0], dy = y - BOUNDARY[i][1];
+            var d = dx * dx + dy * dy;
+            if (d < best) best = d;
+          }
+          return Math.sqrt(best);
+        }
+
+        /* Distribui frases dentro da silhueta do coração, linha a linha.
+           Devolve itens {text,x,y,order,white} em pixels do canvas. */
+        function layoutPhrases(ctx, w, h, fontPx, rowStep){
+          var cx = w / 2, cy = h * 0.53;
+          var scale = Math.min(w / 2.58, h / 2.34);
+          ctx.font = "700 " + fontPx + "px 'JetBrains Mono', monospace";
+          var items = [], idx = Math.floor(Math.random() * PHRASES.length);
+          var top = cy - 1.18 * scale, bottom = cy + 1.14 * scale;
+          for (var py = top; py <= bottom; py += rowStep){
+            var y = (cy - py) / scale;
+            var intervals = [], start = null, x;
+            for (x = -1.34; x <= 1.34; x += 0.02){
+              if (insideHeart(x, y)){ if (start === null) start = x; }
+              else if (start !== null){ intervals.push([start, x - 0.02]); start = null; }
+            }
+            if (start !== null) intervals.push([start, 1.34]);
+            for (var k = 0; k < intervals.length; k++){
+              var px = cx + intervals[k][0] * scale - fontPx * 0.4;
+              var endPx = cx + intervals[k][1] * scale;
+              var guard = 0;
+              while (px < endPx - 14 && guard++ < 14){
+                var text = PHRASES[idx % PHRASES.length]; idx++;
+                var tw = ctx.measureText(text).width;
+                if (px + tw > endPx + 12){
+                  /* tenta uma frase curtinha pra fechar a linha */
+                  var short = null;
+                  for (var s2 = 0; s2 < PHRASES.length; s2++){
+                    var cand = PHRASES[(idx + s2) % PHRASES.length];
+                    if (cand.length <= 9 && px + ctx.measureText(cand).width <= endPx + 10){ short = cand; idx = idx + s2 + 1; break; }
+                  }
+                  if (!short) break;
+                  text = short; tw = ctx.measureText(text).width;
+                }
+                var hx = (px + tw / 2 - cx) / scale;
+                items.push({
+                  text: text, x: px, y: py,
+                  dist: distToBoundary(hx, y),
+                  ang: Math.atan2(-(py - cy), px + tw / 2 - cx),
+                  white: Math.random() < 0.07
+                });
+                px += tw + fontPx * 0.62;
+              }
+            }
+          }
+          return items;
+        }
+
+        /* ---------- gerenciador leve de cenas ---------- */
+        var scenes = {};
+        function registerScene(id, opts){
+          var canvas = document.getElementById(id);
+          if (!canvas || !canvas.getContext) return;
+          var sc = {
+            id: id, canvas: canvas, ctx: canvas.getContext("2d"),
+            w: 0, h: 0, state: null, t: 0, started: false, visible: false,
+            raf: null, lastTs: null, lastDraw: 0,
+            build: opts.build, draw: opts.draw, duration: opts.duration,
+            canStart: opts.canStart || function(){ return true; }
+          };
+          scenes[id] = sc;
+          function resize(){
+            var r = canvas.getBoundingClientRect();
+            if (r.width < 10 || r.height < 10) return;
+            if (Math.abs(r.width - sc.w) < 2 && Math.abs(r.height - sc.h) < 2 && sc.state) return;
+            sc.w = r.width; sc.h = r.height;
+            var dpr = Math.min(window.devicePixelRatio || 1, sc.w < 560 ? 1 : 1.35);
+            canvas.width = Math.round(sc.w * dpr);
+            canvas.height = Math.round(sc.h * dpr);
+            sc.dpr = dpr;
+            sc.state = sc.build(sc.ctx, sc.w, sc.h);
+            drawNow(sc);
+          }
+          sc.resize = resize;
+          if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+          window.addEventListener("resize", resize);
+          resize();
+          if ("IntersectionObserver" in window){
+            new IntersectionObserver(function(entries){
+              sc.visible = entries[0].isIntersecting;
+              if (sc.visible) maybeStart(sc);
+            }, { threshold: 0.12, rootMargin: "60px 0px" }).observe(canvas);
+          }
+        }
+        function drawNow(sc){
+          if (!sc.state) return;
+          sc.ctx.setTransform(sc.dpr || 1, 0, 0, sc.dpr || 1, 0, 0);
+          sc.draw(sc.ctx, sc.w, sc.h, reduced ? 999 : sc.t, sc.state);
+        }
+        function maybeStart(sc){
+          if (!sc.started && sc.canStart()){
+            sc.started = true; sc.t = 0; sc.lastTs = null;
+          }
+          schedule(sc);
+        }
+        function schedule(sc){
+          if (reduced || sc.raf !== null) return;
+          sc.raf = requestAnimationFrame(function(ts){ frame(sc, ts); });
+        }
+        function frame(sc, ts){
+          sc.raf = null;
+          if (!sc.visible || document.hidden || !sc.started){ sc.lastTs = null; return; }
+          if (sc.lastTs === null) sc.lastTs = ts;
+          var dt = Math.min(80, ts - sc.lastTs);
+          sc.lastTs = ts;
+          sc.t += dt / 1000;
+          /* FPS limitado: ~30 durante a formação, ~12 no brilho final */
+          var interval = sc.t < sc.duration ? 33 : 85;
+          if (ts - sc.lastDraw >= interval){
+            sc.lastDraw = ts;
+            drawNow(sc);
+          }
+          schedule(sc);
+        }
+        /* rede de segurança: se o IntersectionObserver falhar, confere na mão */
+        setInterval(function(){
+          for (var id in scenes){
+            var sc = scenes[id];
+            if (!sc.state){ sc.resize(); continue; }
+            var r = sc.canvas.getBoundingClientRect();
+            var vis = r.bottom > 0 && r.top < window.innerHeight && r.width > 10;
+            if (vis && !sc.visible){ sc.visible = true; maybeStart(sc); }
+            else if (!vis && sc.visible){ sc.visible = false; }
+            else if (vis && sc.visible && sc.started && sc.raf === null && !reduced) schedule(sc);
+            else if (vis && !sc.started) maybeStart(sc);
+          }
+        }, 700);
+        function mainOpen(){
+          var m = document.getElementById("main");
+          return m && !m.classList.contains("hidden");
+        }
+        function letterOpen(){
+          var z = document.getElementById("letter-zone");
+          return mainOpen() && z && !z.classList.contains("locked");
+        }
+
+        /* ============================================================
+           1) ROSA DE TEXTO — envelope "PRA VOCÊ" -> rosa vermelha
+           ============================================================ */
+        var GLYPHS = "euteamo♥euteamo✦·";
+        function buildRose(){
+          var N = 920, parts = [], i;
+          /* alvos da rosa (espaço de desenho 400x520) */
+          var targets = [];
+          var bloomN = Math.round(N * 0.68), leafN = Math.round(N * 0.15),
+              stemN = Math.round(N * 0.13), sepalN = N - bloomN - leafN - stemN;
+          var guard = 0;
+          while (targets.length < bloomN && guard++ < 20000){
+            var a = rand(0, TAU), rr = 104 * Math.sqrt(Math.random());
+            var edge = 92 + 13 * Math.sin(5 * a + 1.3) + 7 * Math.sin(9 * a);
+            if (rr > edge) continue;
+            var x = 200 + rr * Math.cos(a), y = 188 + rr * Math.sin(a) * 0.94;
+            var band = ((a / TAU) * 3 + rr / 36) % 1;
+            var col;
+            if (band < 0.16) col = "#6d0a1f";
+            else if (rr < 26) col = "#a30f2c";
+            else if (rr < 58) col = "#e0163c";
+            else if (rr < 84) col = "#ff2e4d";
+            else col = "#c1122f";
+            if (x < 185 && y < 165 && Math.random() < 0.10) col = "#ffc2d1";
+            targets.push({ x: x, y: y, col: col, delay: rr / 104 * 0.35 });
+          }
+          for (i = 0; i < sepalN; i++){
+            var u = Math.random();
+            targets.push({
+              x: 200 + rand(-1, 1) * (38 * (1 - u) + 6), y: 272 + u * 34,
+              col: Math.random() < 0.5 ? "#9db89a" : "#d7e4d2", delay: 0.55 + u * 0.2
+            });
+          }
+          for (i = 0; i < stemN; i++){
+            var sy = 300 + (i / stemN) * 182 + rand(-3, 3);
+            targets.push({
+              x: 200 + 15 * Math.sin((sy - 300) / 58) + rand(-3.5, 3.5), y: sy,
+              col: Math.random() < 0.55 ? "#cfdcc9" : "#8fae8b",
+              delay: 0.6 + ((sy - 300) / 182) * 0.55
+            });
+          }
+          function leaf(baseX, baseY, ang, len, wid, count, delay0){
+            for (var j = 0; j < count; j++){
+              var lu = Math.random(), lv = rand(-1, 1);
+              var prof = Math.pow(Math.sin(Math.PI * Math.min(1, lu * 1.06)), 0.7);
+              var along = lu * len, side = lv * wid * prof;
+              targets.push({
+                x: baseX + Math.cos(ang) * along - Math.sin(ang) * side,
+                y: baseY + Math.sin(ang) * along + Math.cos(ang) * side,
+                col: Math.abs(lv) > 0.72 ? "#e6f0e0" : (Math.random() < 0.5 ? "#a9c4a2" : "#7d9c78"),
+                delay: delay0 + lu * 0.3
+              });
+            }
+          }
+          leaf(196, 378, Math.PI + 0.42, 116, 30, Math.round(leafN / 2), 0.95);
+          leaf(207, 430, -0.42, 106, 27, leafN - Math.round(leafN / 2), 1.1);
+          /* posições do envelope: grade de letrinhas */
+          var cols = 38, rows = Math.ceil(N / cols), env = [];
+          for (i = 0; i < N; i++){
+            var cxi = i % cols, cyi = Math.floor(i / cols);
+            var ex = 40 + (cxi / (cols - 1)) * 320 + rand(-2, 2);
+            var ey = 156 + (cyi / (rows - 1)) * 196 + rand(-2, 2);
+            var diag1 = Math.abs((ey - 156) - (ex - 40) * (98 / 160));
+            var diag2 = Math.abs((ey - 156) - (360 - ex) * (98 / 160));
+            var ecol = "#e9b8c4";
+            if (diag1 < 7 || diag2 < 7) ecol = "#7c4356";
+            if (cxi === 0 || cyi === 0 || cxi === cols - 1 || cyi === rows - 1) ecol = "#f6d3dc";
+            if (Math.hypot(ex - 200, ey - 254) < 17) ecol = "#ff4d6d";
+            env.push({ x: ex, y: ey, col: ecol });
+          }
+          /* embaralha a correspondência envelope -> rosa */
+          for (i = env.length - 1; i > 0; i--){
+            var j2 = Math.floor(Math.random() * (i + 1));
+            var tmp = env[i]; env[i] = env[j2]; env[j2] = tmp;
+          }
+          for (i = 0; i < N; i++){
+            parts.push({
+              sx: rand(0, 400), sy: rand(0, 520),
+              ex: env[i].x, ey: env[i].y, ecol: env[i].col,
+              tx: targets[i].x, ty: targets[i].y, col: targets[i].col,
+              delay: targets[i].delay,
+              glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+              size: rand(8, 11), phase: rand(0, TAU)
+            });
+          }
+          var sparkles = [];
+          for (i = 0; i < 34; i++) sparkles.push({ x: rand(30, 370), y: rand(40, 470), p: rand(0, TAU) });
+          return { parts: parts, sparkles: sparkles };
+        }
+        function drawRose(ctx, w, h, t, st){
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          ctx.scale(w / 400, h / 520);
+          var morph = smooth((t - 3.0) / 2.6);
+          var glow = ctx.createRadialGradient(200, 200, 10, 200, 210, 250);
+          glow.addColorStop(0, "rgba(255,30,60," + (0.05 + morph * 0.16) + ")");
+          glow.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, 400, 520);
+          if (t > 6){
+            ctx.translate(200, 490);
+            ctx.rotate(Math.sin(t * 0.55) * 0.008);
+            ctx.translate(-200, -490);
+          }
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          var lastCol = "", lastSize = 0;
+          for (var i = 0; i < st.parts.length; i++){
+            var p = st.parts[i];
+            var assemble = smooth((t - p.delay * 0.35) / 1.25);
+            var m = smooth((t - 3.0 - p.delay) / 2.3);
+            var x = lerp(lerp(p.sx, p.ex, assemble), p.tx, m);
+            var y = lerp(lerp(p.sy, p.ey, assemble), p.ty, m);
+            if (m > 0 && m < 1){ /* redemoinho durante a transformação */
+              var sw = Math.sin(m * Math.PI) * 16;
+              x += Math.cos(p.phase + m * 4) * sw;
+              y += Math.sin(p.phase + m * 4) * sw * 0.6;
+            }
+            var col = m > 0.45 ? p.col : p.ecol;
+            if (col !== lastCol){ ctx.fillStyle = col; lastCol = col; }
+            var size = Math.round(p.size);
+            if (size !== lastSize){
+              ctx.font = "700 " + size + "px 'JetBrains Mono', monospace";
+              lastSize = size;
+            }
+            ctx.globalAlpha = (0.25 + assemble * 0.75) * (0.78 + 0.22 * Math.sin(t * 2 + p.phase));
+            ctx.fillText(p.glyph, x, y);
+          }
+          ctx.globalAlpha = 1;
+          /* selo e texto do envelope */
+          var envAlpha = smooth((t - 1.1) / 0.6) * (1 - smooth((t - 2.8) / 0.55));
+          if (envAlpha > 0.01){
+            ctx.globalAlpha = envAlpha;
+            ctx.fillStyle = "#ff4d6d";
+            ctx.font = "26px serif";
+            ctx.fillText("♥", 200, 254);
+            ctx.fillStyle = "rgba(246,211,220,0.94)";
+            if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(96, 298, 208, 46, 12); ctx.fill(); }
+            else ctx.fillRect(96, 298, 208, 46);
+            ctx.fillStyle = "#38091a";
+            ctx.font = "800 27px Manrope, sans-serif";
+            ctx.fillText("PRA VOCÊ", 200, 322);
+            ctx.globalAlpha = 1;
+          }
+          if (morph > 0.85){
+            ctx.fillStyle = "#ffd7e0";
+            ctx.font = "11px serif";
+            for (var s3 = 0; s3 < st.sparkles.length; s3++){
+              var sp = st.sparkles[s3];
+              var tw = Math.max(0, Math.sin(t * 1.6 + sp.p));
+              if (tw > 0.72){
+                ctx.globalAlpha = (tw - 0.72) * 2.6;
+                ctx.fillText("✦", sp.x, sp.y);
+              }
+            }
+            ctx.globalAlpha = 1;
+          }
+          ctx.restore();
+        }
+        registerScene("rose-canvas", {
+          build: buildRose, draw: drawRose, duration: 6.2, canStart: mainOpen
+        });
+
+        /* ============================================================
+           2) CORAÇÃO VERMELHO de frases — contorno primeiro, depois enche
+           ============================================================ */
+        function buildRedHeart(ctx, w, h){
+          var s = w / 400;
+          var items = layoutPhrases(ctx, w, h, Math.max(8.6, 9.6 * s), Math.max(11.8, 12.9 * s));
+          items.forEach(function(it){
+            if (it.dist < 0.10){
+              var a = it.ang; /* começa no alto, gira pelo contorno */
+              var sweep = ((Math.PI / 2 - a) % TAU + TAU) % TAU / TAU;
+              it.order = sweep * 0.42;
+            } else {
+              it.order = 0.42 + Math.min(1, (it.dist - 0.10) / 0.72) * 0.58;
+            }
+            it.shade = ["#ff1e1e", "#e80f1f", "#ff3333", "#d90429"][Math.floor(Math.random() * 4)];
+          });
+          return { items: items, fontPx: Math.max(8.6, 9.6 * s) };
+        }
+        function drawRedHeart(ctx, w, h, t, st){
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, w, h);
+          var p = clamp(t / 6.4, 0, 1);
+          var glow = ctx.createRadialGradient(w / 2, h * 0.5, 10, w / 2, h * 0.5, w * 0.62);
+          glow.addColorStop(0, "rgba(255,20,40," + (0.05 + p * 0.13) + ")");
+          glow.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          if (p >= 1){
+            var pulse = 1 + Math.sin(t * 1.7) * 0.008;
+            ctx.translate(w / 2, h * 0.52);
+            ctx.scale(pulse, pulse);
+            ctx.translate(-w / 2, -h * 0.52);
+          }
+          ctx.font = "700 " + st.fontPx + "px 'JetBrains Mono', monospace";
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          var lastCol = "";
+          for (var i = 0; i < st.items.length; i++){
+            var it = st.items[i];
+            var a2 = clamp((p - it.order) / 0.035, 0, 1);
+            if (a2 <= 0) continue;
+            var col = it.white ? "#ffffff" : it.shade;
+            if (col !== lastCol){ ctx.fillStyle = col; lastCol = col; }
+            ctx.globalAlpha = a2 * (0.86 + 0.14 * Math.sin(t * 2.2 + i));
+            ctx.fillText(it.text, it.x, it.y + (1 - a2) * 5);
+          }
+          ctx.globalAlpha = 1;
+          ctx.restore();
+        }
+        registerScene("redheart-canvas", {
+          build: buildRedHeart, draw: drawRedHeart, duration: 6.6, canStart: letterOpen
+        });
+
+        /* ============================================================
+           3) MÃOS de pontinhos + fios + coração de contorno
+           ============================================================ */
+        function sampleStroke(pts, step, out, group){
+          var i, segLen = 0, lens = [0];
+          for (i = 1; i < pts.length; i++){
+            segLen += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+            lens.push(segLen);
+          }
+          var n = Math.max(2, Math.round(segLen / step));
+          for (i = 0; i <= n; i++){
+            var d = (i / n) * segLen, k = 1;
+            while (k < lens.length - 1 && lens[k] < d) k++;
+            var f = (d - lens[k - 1]) / Math.max(0.001, lens[k] - lens[k - 1]);
+            out.push({
+              x: lerp(pts[k - 1][0], pts[k][0], f) + rand(-0.7, 0.7),
+              y: lerp(pts[k - 1][1], pts[k][1], f) + rand(-0.7, 0.7),
+              group: group, along: i / n
+            });
+          }
+        }
+        function pointInPoly(x, y, poly){
+          var inside = false;
+          for (var i = 0, j = poly.length - 1; i < poly.length; j = i++){
+            var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+            if (((yi > y) !== (yj > y)) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+          }
+          return inside;
+        }
+        function buildHands(){
+          /* Silhueta de mão desenhada à mão (dedos separados, polegar
+             embaixo), preenchida com fileiras de pontinhos como no
+             vídeo; contorno pontilhado mais claro por cima. */
+          var hand = [[6,408],[58,398],[104,390],[138,388],[198,392],[209,398],[201,405],
+            [140,403],[132,408],[188,410],[197,416],[189,423],[138,421],[130,426],
+            [176,428],[184,434],[176,441],[136,439],[128,444],[160,446],[167,452],
+            [159,458],[128,456],[100,464],[48,470],[6,472]];
+          var thumb = [[86,438],[120,450],[152,461],[162,468],[152,474],[110,464],[82,452]];
+          var pts = [], outline = [];
+          [false, true].forEach(function(mirror){
+            var polys = [hand, thumb].map(function(poly){
+              return poly.map(function(p){ return [mirror ? 440 - p[0] : p[0], p[1]]; });
+            });
+            for (var y = 384; y < 480; y += 5){
+              for (var x = 3; x < 440; x += 5){
+                if (!pointInPoly(x, y, polys[0]) && !pointInPoly(x, y, polys[1])) continue;
+                /* juntas dos dedos: falhazinhas verticais nos dedos */
+                var fx = mirror ? 440 - x : x;
+                if (fx > 140 && (Math.abs(fx - 158) < 1.8 || Math.abs(fx - 182) < 1.8)) continue;
+                pts.push({
+                  x: x + rand(-0.7, 0.7), y: y + rand(-0.7, 0.7),
+                  order: clamp((mirror ? 440 - x : x) / 215, 0, 1),
+                  dim: 0.55 + 0.45 * Math.random()
+                });
+              }
+            }
+            polys.forEach(function(poly){
+              var closed = poly.concat([poly[0]]);
+              sampleStroke(closed, 4.2, outline, 0);
+            });
+          });
+          outline.forEach(function(p){ p.order = clamp((p.x < 220 ? p.x : 440 - p.x) / 215, 0, 1); });
+          /* fios: das pontas dos indicadores, cruzando em X, até o coração */
+          var strings = [];
+          sampleStroke([[202,402],[244,252]], 4.2, strings, 1);
+          sampleStroke([[238,402],[196,252]], 4.2, strings, 1);
+          strings.forEach(function(p){ p.order = p.along; });
+          /* coração de contorno: os lados descem e viram os fios (sem ponta) */
+          var heart = [], hp = [];
+          for (var i = 0; i <= 110; i++){
+            var tt = 2.45 - (i / 110) * 4.90, sn = Math.sin(tt);
+            hp.push([
+              220 + 92 * sn * sn * sn,
+              196 - 88 * ((13 * Math.cos(tt) - 5 * Math.cos(2 * tt) - 2 * Math.cos(3 * tt) - Math.cos(4 * tt)) / 17)
+            ]);
+          }
+          sampleStroke(hp, 4.2, heart, 2);
+          heart.forEach(function(p){ p.order = Math.min(p.along, 1 - p.along) * 2; });
+          /* pontinhos ralos dentro do coração */
+          var inner = [];
+          for (i = 0; i < 80; i++){
+            var bt2 = rand(0, TAU), sn2 = Math.sin(bt2);
+            var bx = 220 + 92 * sn2 * sn2 * sn2;
+            var by = 196 - 88 * ((13 * Math.cos(bt2) - 5 * Math.cos(2 * bt2) - 2 * Math.cos(3 * bt2) - Math.cos(4 * bt2)) / 17);
+            var f2 = Math.sqrt(Math.random()) * 0.88;
+            inner.push({
+              x: 220 + (bx - 220) * f2, y: 206 + (by - 206) * f2,
+              phase: rand(0, TAU), pink: Math.random() < 0.5
+            });
+          }
+          return { hands: pts, outline: outline, strings: strings, heart: heart, inner: inner };
+        }
+        function drawDotGroup(ctx, list, t, start, dur, color, radius){
+          ctx.fillStyle = color;
+          for (var i = 0; i < list.length; i++){
+            var p = list[i];
+            var a = clamp((t - start - p.order * dur) / 0.35, 0, 1);
+            if (a <= 0) continue;
+            ctx.globalAlpha = a * 0.92 * (p.dim || 1);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, radius, 0, TAU);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+        function drawHands(ctx, w, h, t, st){
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          ctx.scale(w / 440, h / 480);
+          var heartIn = smooth((t - 3.6) / 1.8);
+          var glow = ctx.createRadialGradient(220, 195, 8, 220, 195, 180);
+          glow.addColorStop(0, "rgba(255,120,160," + heartIn * 0.12 + ")");
+          glow.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, 440, 480);
+          drawDotGroup(ctx, st.hands, t, 0.15, 1.9, "#e9e6df", 1.3);
+          drawDotGroup(ctx, st.outline, t, 0.15, 1.9, "#ffffff", 1.45);
+          drawDotGroup(ctx, st.strings, t, 2.1, 1.3, "#ffffff", 1.3);
+          drawDotGroup(ctx, st.heart, t, 3.3, 1.9, "#ffd7e0", 1.5);
+          var innerA = smooth((t - 4.8) / 1.4);
+          if (innerA > 0){
+            for (var i = 0; i < st.inner.length; i++){
+              var p = st.inner[i];
+              ctx.fillStyle = p.pink ? "#ff8fab" : "#ffffff";
+              ctx.globalAlpha = innerA * (0.3 + 0.38 * Math.max(0, Math.sin(t * 1.8 + p.phase)));
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 1.25, 0, TAU);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          }
+          ctx.restore();
+        }
+        registerScene("hands-canvas", {
+          build: buildHands, draw: drawHands, duration: 6.4, canStart: letterOpen
+        });
+
+        /* ============================================================
+           CORAÇÃO DA CELEBRAÇÃO — só "eu te amo" em 114 línguas,
+           rosa cromado, GIRANDO em volta do eixo vertical como o
+           original do GitHub (volta completa em ~10s), com frente,
+           verso e espessura. Leve de propósito: frente/verso são
+           pré-desenhados uma vez e cada quadro só escala a imagem
+           (~30fps, DPR 1 no celular) — gira sem travar.
+           ============================================================ */
+        var celeb = { raf: null, t: 0, lastTs: null, lastDraw: 0, w: 0, h: 0,
+                      front: null, back: null, frontDark: null, backDark: null };
+        function renderHeartFace(w, h, dark){
+          var c = document.createElement("canvas");
+          c.width = Math.round(w); c.height = Math.round(h);
+          var ctx = c.getContext("2d");
+          var s = w / 430;
+          var fontPx = Math.max(9.2, 10.4 * s);
+          var items = layoutPhrases(ctx, w, h, fontPx, Math.max(12.6, 14 * s));
+          var grad = ctx.createLinearGradient(0, 0, w, h * 0.35);
+          if (dark){
+            grad.addColorStop(0, "#8e1230"); grad.addColorStop(0.5, "#c21847");
+            grad.addColorStop(1, "#7a0e2c");
+          } else {
+            grad.addColorStop(0, "#ff2e63"); grad.addColorStop(0.32, "#ff8fab");
+            grad.addColorStop(0.47, "#ffd3de"); grad.addColorStop(0.53, "#ffffff");
+            grad.addColorStop(0.62, "#ffc2d1"); grad.addColorStop(0.8, "#ff7d9c");
+            grad.addColorStop(1, "#ff2e63");
+          }
+          ctx.font = "700 " + fontPx + "px 'JetBrains Mono', monospace";
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillStyle = grad;
+          for (var i = 0; i < items.length; i++) ctx.fillText(items[i].text, items[i].x, items[i].y);
+          return c;
+        }
+        function drawCeleb(){
+          var canvas = document.getElementById("love-heart-canvas");
+          if (!canvas || !celeb.front) return;
+          var ctx = canvas.getContext("2d");
+          ctx.setTransform(celeb.dpr || 1, 0, 0, celeb.dpr || 1, 0, 0);
+          ctx.clearRect(0, 0, celeb.w, celeb.h);
+          var t = reduced ? 0 : celeb.t;
+          var glow = ctx.createRadialGradient(celeb.w / 2, celeb.h * 0.5, 10, celeb.w / 2, celeb.h * 0.5, celeb.w * 0.6);
+          glow.addColorStop(0, "rgba(255,77,109,0.18)");
+          glow.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, celeb.w, celeb.h);
+          /* entrada: revela de cima pra baixo, como digitando */
+          var reveal = reduced ? 1 : clamp(t / 1.4, 0, 1);
+          /* giro completo em 10s, igual ao original */
+          var theta = reduced ? 0 : (t / 10) * TAU;
+          var cos = Math.cos(theta), sin = Math.sin(theta);
+          var face = cos >= 0 ? celeb.front : celeb.back;
+          var dark = cos >= 0 ? celeb.frontDark : celeb.backDark;
+          var fw = Math.max(2, celeb.w * Math.abs(cos));
+          var x0 = celeb.w / 2 - fw / 2;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, celeb.w, celeb.h * reveal);
+          ctx.clip();
+          /* espessura: cópias escuras deslocadas na direção do giro */
+          var depth = Math.round(9 * Math.abs(sin));
+          ctx.globalAlpha = 0.55;
+          for (var i = depth; i >= 1; i--){
+            ctx.drawImage(dark, x0 - Math.sign(sin) * i * 1.6, 0, fw, celeb.h);
+          }
+          ctx.globalAlpha = 1;
+          ctx.drawImage(face, x0, 0, fw, celeb.h);
+          /* faixa de brilho cromado varrendo a face, recortada
+             na silhueta do coração já achatada pelo giro */
+          if (!reduced && Math.abs(cos) > 0.25){
+            var sweep = ((t * 0.16) % 1.6) - 0.3;
+            ctx.save();
+            ctx.translate(celeb.w / 2, 0);
+            ctx.scale(Math.abs(cos), 1);
+            var sc2 = Math.min(celeb.w / 2.58, celeb.h / 2.34);
+            ctx.beginPath();
+            for (var bi2 = 0; bi2 <= 72; bi2++){
+              var bt3 = (bi2 / 72) * TAU, bs3 = Math.sin(bt3);
+              var px3 = 1.28 * bs3 * bs3 * bs3 * sc2;
+              var py3 = celeb.h * 0.53 - (1.32 * ((13 * Math.cos(bt3) - 5 * Math.cos(2 * bt3) - 2 * Math.cos(3 * bt3) - Math.cos(4 * bt3)) / 17) + 0.04) * sc2;
+              if (bi2 === 0) ctx.moveTo(px3, py3); else ctx.lineTo(px3, py3);
+            }
+            ctx.closePath();
+            ctx.clip();
+            var bx = -celeb.w / 2 + celeb.w * sweep;
+            var shine = ctx.createLinearGradient(bx - celeb.w * 0.2, 0, bx + celeb.w * 0.2, 0);
+            shine.addColorStop(0, "rgba(255,255,255,0)");
+            shine.addColorStop(0.5, "rgba(255,255,255," + (0.20 * Math.abs(cos)) + ")");
+            shine.addColorStop(1, "rgba(255,255,255,0)");
+            ctx.fillStyle = shine;
+            ctx.fillRect(-celeb.w / 2, 0, celeb.w, celeb.h);
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+        function celebFrame(ts){
+          celeb.raf = null;
+          var box = document.getElementById("celebration");
+          if (!box || box.classList.contains("hidden") || document.hidden){ celeb.lastTs = null; return; }
+          if (celeb.lastTs === null) celeb.lastTs = ts;
+          celeb.t += Math.min(80, ts - celeb.lastTs) / 1000;
+          celeb.lastTs = ts;
+          if (ts - celeb.lastDraw >= 33){ celeb.lastDraw = ts; drawCeleb(); }
+          celeb.raf = requestAnimationFrame(celebFrame);
+        }
+        window.__loveHeartStart = function(){
+          var canvas = document.getElementById("love-heart-canvas");
+          if (!canvas || !canvas.getContext) return;
+          var r = canvas.getBoundingClientRect();
+          celeb.w = Math.max(280, r.width);
+          celeb.h = Math.max(280, r.height);
+          celeb.dpr = Math.min(window.devicePixelRatio || 1, celeb.w < 560 ? 1 : 1.35);
+          canvas.width = Math.round(celeb.w * celeb.dpr);
+          canvas.height = Math.round(celeb.h * celeb.dpr);
+          celeb.front = renderHeartFace(celeb.w, celeb.h, false);
+          celeb.back = renderHeartFace(celeb.w, celeb.h, false);
+          celeb.frontDark = renderHeartFace(celeb.w, celeb.h, true);
+          celeb.backDark = renderHeartFace(celeb.w, celeb.h, true);
+          celeb.t = 0; celeb.lastTs = null; celeb.lastDraw = 0;
+          drawCeleb();
+          if (!reduced && celeb.raf === null) celeb.raf = requestAnimationFrame(celebFrame);
+        };
+        window.__loveHeartStop = function(){
+          if (celeb.raf !== null) cancelAnimationFrame(celeb.raf);
+          celeb.raf = null; celeb.lastTs = null;
+        };
+      })();
+    </script>
+    <script>
+      (function(){
+        "use strict";
+        var $ = function(id){ return document.getElementById(id); };
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- floating hearts backdrop ---------- */
+        (function(){
+          if (reduced) return;
+          var bg = $("hearts-bg"), glyphs = ["♥","♥","♡"];
+          for (var i = 0; i < 7; i++){
+            var s = document.createElement("span");
+            s.textContent = glyphs[i % glyphs.length];
+            s.style.left = (Math.random() * 100) + "vw";
+            s.style.fontSize = (10 + Math.random() * 18) + "px";
+            s.style.animationDuration = (11 + Math.random() * 14) + "s";
+            s.style.animationDelay = (-Math.random() * 18) + "s";
+            bg.appendChild(s);
+          }
+        })();
+
+        /* ---------- gate ---------- */
+        $("gate-form").addEventListener("submit", function(e){
+          e.preventDefault();
+          var raw = $("gate-input").value || "";
+          var norm = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+          var ok = norm === "ana clara" || norm === "ana clara lira da silva" || (norm.indexOf("ana") > -1 && norm.indexOf("clara") > -1);
+          if (!ok){
+            $("gate-error").textContent = raw.trim()
+              ? "Hmm… esse nome não é o da dona do meu coração. Tenta de novo, meu amor."
+              : "Escreve seu nome pra eu ter certeza de que é você, meu amor.";
+            var card = $("gate-card");
+            card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+            return;
+          }
+          $("gate").classList.add("hidden");
+          $("main").classList.remove("hidden");
+          $("topbar").classList.add("show");
+          window.scrollTo(0, 0);
+          initReveal();
+        });
+
+        /* ---------- reveal on scroll ---------- */
+        var revealObs = null;
+        function initReveal(){
+          var els = document.querySelectorAll(".reveal");
+          if (reduced || !("IntersectionObserver" in window)){
+            els.forEach(function(el){ el.classList.add("in"); });
+            return;
+          }
+          revealObs = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting){ en.target.classList.add("in"); revealObs.unobserve(en.target); }
+            });
+          }, { threshold: 0.12 });
+          els.forEach(function(el){ revealObs.observe(el); });
+        }
+
+        /* ---------- opening "video" ---------- */
+        var lines = [
+          "Oi, meu amor…",
+          "Se você está vendo isso, é porque chegou o dia.",
+          "O dia em que eu paro de só sonhar…",
+          "…e te peço, de verdade, pra ser minha.",
+          "Respira. Sorri. E continua descendo… ♥"
+        ];
+        var playing = false;
+        $("play-btn").addEventListener("click", function(){
+          if (playing) return;
+          playing = true;
+          $("scene-idle").classList.add("hidden");
+          $("scene-playing").classList.remove("hidden");
+          var total = lines.length, li = 0, start = Date.now(), totalMs = total * 2600;
+          var timer = setInterval(function(){
+            var pct = Math.min(100, ((Date.now() - start) / totalMs) * 100);
+            $("v-bar").style.width = pct + "%";
+            var sec = Math.floor((Date.now() - start) / 1000);
+            $("v-time").textContent = "00:" + (sec < 10 ? "0" : "") + sec;
+            if (pct >= 100) clearInterval(timer);
+          }, 200);
+          function typeLine(){
+            if (li >= total){
+              $("btn-continuar").classList.remove("hidden");
+              return;
+            }
+            var text = lines[li], ci = 0, out = $("type-text");
+            out.textContent = "";
+            var t = setInterval(function(){
+              out.textContent = text.slice(0, ++ci);
+              if (ci >= text.length){
+                clearInterval(t); li++; setTimeout(typeLine, 750);
+              }
+            }, reduced ? 0 : 42);
+            if (reduced){ out.textContent = text; clearInterval(t); li++; setTimeout(typeLine, 300); }
+          }
+          typeLine();
+        });
+        $("btn-continuar").addEventListener("click", function(){
+          $("pedido").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        });
+
+        /* ---------- fleeing "Não" ---------- */
+        var zone = $("btn-zone"), nao = $("btn-nao"), sim = $("btn-sim");
+        var flees = 0, sure = false;
+        var fleeMsgs = [
+          "Ei! Esse botão tá com defeito… tenta o outro. ♥",
+          "Ele fugiu de novo! Acho que ele sabe a resposta certa.",
+          "O “não” está oficialmente de greve.",
+          "Tá vendo? Nem o botão acredita nesse “não”.",
+          "Última chance dele… olha o que aconteceu!"
+        ];
+        function flee(){
+          if (sure) return;
+          flees++;
+          var zw = zone.clientWidth, zh = zone.clientHeight;
+          var bw = nao.offsetWidth, bh = nao.offsetHeight;
+          var x = Math.max(4, Math.random() * (zw - bw - 8));
+          var y = Math.max(4, Math.random() * (zh - bh - 8));
+          nao.style.left = x + "px"; nao.style.top = y + "px";
+          $("flee-msg").textContent = fleeMsgs[Math.min(flees - 1, fleeMsgs.length - 1)];
+          if (flees >= 5){
+            sure = true;
+            nao.textContent = "Com certeza ♥";
+            nao.classList.add("sure");
+            $("flee-msg").textContent = "Pronto. Agora só existem respostas certas. ♥";
+          }
+        }
+        nao.addEventListener("pointerenter", flee);
+        nao.addEventListener("touchstart", function(e){ if (!sure){ e.preventDefault(); flee(); } }, { passive: false });
+        nao.addEventListener("click", function(){ if (sure) sayYes(); else flee(); });
+        sim.addEventListener("click", sayYes);
+
+        /* ---------- YES: coração de "eu te amo" em 114 línguas + explosão (sem voz) ---------- */
+        var saidYes = false;
+        function sayYes(){
+          if (saidYes) return;
+          saidYes = true;
+          $("celebration").classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+          if (window.__loveHeartStart) window.__loveHeartStart();
+          var zone2 = $("letter-zone");
+          zone2.classList.remove("locked");
+          var veil = $("letter-veil"); if (veil) veil.remove();
+        }
+        $("btn-ver-carta").addEventListener("click", function(){
+          if (window.__loveHeartStop) window.__loveHeartStop();
+          $("celebration").classList.add("hidden");
+          document.body.style.overflow = "";
+          $("carta").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        });
+
+        /* ---------- love meter ---------- */
+        var meterVal = 0, meterDone = false;
+        $("meter-btn").addEventListener("click", function(){
+          if (meterDone) return;
+          meterDone = true;
+          var fill = $("meter-fill"), label = $("meter-value"), btn = $("meter-btn");
+          btn.disabled = true; btn.style.opacity = ".65"; btn.textContent = "Medindo…";
+          var iv = setInterval(function(){
+            meterVal += Math.random() * 9 + 3;
+            if (meterVal >= 100){
+              meterVal = 100; fill.style.width = "100%";
+              clearInterval(iv);
+              var extra = 100;
+              var iv2 = setInterval(function(){
+                extra += Math.floor(Math.random() * 900 + 100);
+                label.textContent = extra.toLocaleString("pt-BR") + "% …";
+                if (extra > 99999){
+                  clearInterval(iv2);
+                  label.textContent = "ERRO: amor grande demais para medir. Conclusão: IMENSURÁVEL ♥";
+                  btn.textContent = "Imensurável, viu? ♥";
+                }
+              }, 90);
+              return;
+            }
+            fill.style.width = meterVal + "%";
+            label.textContent = Math.floor(meterVal) + "%";
+          }, 70);
+        });
+
+        /* ---------- quiz ---------- */
+        var quiz = [
+          { q: "Qual é o meu lugar favorito no mundo inteiro?", opts: ["Uma praia paradisíaca", "Do seu lado, em qualquer lugar", "Um estádio lotado"], right: 1, ok: "Isso mesmo! Qualquer lugar vira paraíso com você." },
+          { q: "O que eu sinto por você pode ser medido como?", opts: ["Em metros, dá uns 10", "Em quilos, pesa bastante", "Não pode: é imensurável"], right: 2, ok: "Imensurável! Nem a ciência dá conta." },
+          { q: "Qual é a minha música favorita?", opts: ["A sua risada", "Qualquer sertanejo", "O silêncio"], right: 0, ok: "A sua risada ganha de qualquer playlist." },
+          { q: "Se eu pudesse escolher qualquer futuro, eu escolheria…", opts: ["Ficar rico e viajar sozinho", "Um futuro todinho ao seu lado", "Virar jogador famoso"], right: 1, ok: "Sempre você. Em todos os futuros possíveis." },
+          { q: "Quanto tempo eu pretendo te amar?", opts: ["Até o fim do ano", "Enquanto der", "Para sempre — e um pouquinho mais"], right: 2, ok: "Para sempre e um pouquinho mais. Exatamente." }
+        ];
+        var qi = 0, qScore = 0, qLock = false;
+        function renderQuiz(){
+          qLock = false;
+          if (qi >= quiz.length){
+            $("quiz-progress").textContent = "FIM DO QUIZ";
+            $("quiz-q").textContent = "Você acertou " + qScore + " de " + quiz.length + "!";
+            $("quiz-opts").innerHTML = "";
+            $("quiz-feedback").textContent = qScore === quiz.length
+              ? "Perfeito! Você conhece esse amor como ninguém. ♥"
+              : "E mesmo assim, o prêmio é o mesmo: meu coração inteiro é seu. ♥";
+            $("quiz-foot").classList.remove("hidden");
+            return;
+          }
+          var item = quiz[qi];
+          $("quiz-progress").textContent = "PERGUNTA " + (qi + 1) + " DE " + quiz.length + "  •  ACERTOS: " + qScore;
+          $("quiz-q").textContent = item.q;
+          $("quiz-feedback").textContent = "";
+          var box = $("quiz-opts"); box.innerHTML = "";
+          item.opts.forEach(function(opt, idx){
+            var b = document.createElement("button");
+            b.className = "quiz-opt"; b.type = "button"; b.textContent = opt;
+            b.addEventListener("click", function(){
+              if (qLock) return; qLock = true;
+              var all = box.querySelectorAll(".quiz-opt");
+              all.forEach(function(x){ x.disabled = true; });
+              all[item.right].classList.add("right");
+              if (idx === item.right){ qScore++; $("quiz-feedback").textContent = item.ok; }
+              else { b.classList.add("wrong"); $("quiz-feedback").textContent = "Quase! A resposta do meu coração era a verdinha. ♥"; }
+              setTimeout(function(){ qi++; renderQuiz(); }, 1500);
+            });
+            box.appendChild(b);
+          });
+        }
+        $("quiz-restart").addEventListener("click", function(){
+          qi = 0; qScore = 0; $("quiz-foot").classList.add("hidden"); renderQuiz();
+        });
+        renderQuiz();
+
+        /* ---------- memory game ---------- */
+        var symbols = ["♥", "∞", "✿", "♪", "☾", "★"];
+        var mFirst = null, mLock = false, mPairs = 0, mMoves = 0;
+        function buildMemory(){
+          var deck = symbols.concat(symbols).slice();
+          for (var i = deck.length - 1; i > 0; i--){
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+          }
+          var grid = $("memory-grid"); grid.innerHTML = "";
+          mFirst = null; mLock = false; mPairs = 0; mMoves = 0;
+          $("memory-status").textContent = "Toque numa carta para começar…";
+          deck.forEach(function(sym){
+            var c = document.createElement("button");
+            c.className = "mcard"; c.type = "button"; c.dataset.sym = sym;
+            c.innerHTML = '<span class="back">♥</span>';
+            c.setAttribute("aria-label", "Carta virada");
+            c.addEventListener("click", function(){
+              if (mLock || c.classList.contains("open") || c.classList.contains("done")) return;
+              openCard(c);
+              if (!mFirst){ mFirst = c; return; }
+              mMoves++;
+              if (mFirst.dataset.sym === c.dataset.sym){
+                mFirst.classList.add("done"); c.classList.add("done");
+                mPairs++; mFirst = null;
+                if (mPairs === symbols.length){
+                  $("memory-status").textContent = "Você encontrou todos os pares em " + mMoves + " tentativas! Igual ao nosso amor: combinação perfeita. ♥";
+                } else {
+                  $("memory-status").textContent = "Par encontrado! Faltam " + (symbols.length - mPairs) + "…";
+                }
+              } else {
+                mLock = true;
+                var a = mFirst; mFirst = null;
+                setTimeout(function(){
+                  closeCard(a); closeCard(c); mLock = false;
+                }, 750);
+                $("memory-status").textContent = "Não foi dessa vez… tenta de novo, meu amor.";
+              }
+            });
+            grid.appendChild(c);
+          });
+        }
+        function openCard(c){ c.classList.add("open"); c.textContent = c.dataset.sym; }
+        function closeCard(c){ c.classList.remove("open"); c.innerHTML = '<span class="back">♥</span>'; }
+        $("memory-restart").addEventListener("click", buildMemory);
+        buildMemory();
+
+        /* ---------- catch hearts ---------- */
+        var catchTimer = null, catchSpawn = null, catchScore = 0, catchLeft = 20, catching = false;
+        function spawnHeart(){
+          var arena = $("catch-arena");
+          var h = document.createElement("button");
+          var fake = Math.random() < 0.28;
+          h.className = "catch-heart" + (fake ? " fake" : "");
+          h.type = "button"; h.textContent = "♥";
+          h.style.fontSize = (26 + Math.random() * 22) + "px";
+          h.style.left = (Math.random() * (arena.clientWidth - 52)) + "px";
+          h.style.top = (Math.random() * (arena.clientHeight - 52)) + "px";
+          h.setAttribute("aria-label", fake ? "Coração apagado" : "Coração");
+          h.addEventListener("click", function(){
+            if (!catching) return;
+            if (!fake){ catchScore++; $("catch-score").textContent = catchScore; }
+            else { $("catch-status").textContent = "Esse era apagado! Só valem os vermelhinhos. ♥"; }
+            h.remove();
+          });
+          arena.appendChild(h);
+          setTimeout(function(){ if (h.parentNode) h.remove(); }, 1100);
+        }
+        $("catch-start").addEventListener("click", function(){
+          if (catching) return;
+          catching = true; catchScore = 0; catchLeft = 20;
+          $("catch-score").textContent = "0"; $("catch-time").textContent = "20";
+          $("catch-arena").innerHTML = "";
+          $("catch-status").textContent = "Valendo! Pega os corações vermelhos!";
+          $("catch-start").textContent = "Jogando…"; $("catch-start").disabled = true; $("catch-start").style.opacity = ".65";
+          catchSpawn = setInterval(spawnHeart, 480);
+          catchTimer = setInterval(function(){
+            catchLeft--; $("catch-time").textContent = catchLeft;
+            if (catchLeft <= 0){
+              clearInterval(catchTimer); clearInterval(catchSpawn); catching = false;
+              $("catch-arena").innerHTML = "";
+              $("catch-status").textContent = catchScore >= 15
+                ? "Você pegou " + catchScore + " corações! Mas relaxa: o maior de todos, o meu, você já tem pra sempre. ♥"
+                : "Você pegou " + catchScore + " corações! E o meu continua inteirinho seu. ♥";
+              var b = $("catch-start");
+              b.textContent = "Jogar de novo ♥"; b.disabled = false; b.style.opacity = "1";
+            }
+          }, 1000);
+        });
+      })();
+    </script>
+    <script>
+      /* Anel de partículas 3D com diamante — surpresa para Ana Clara Lira.
+         Começa a se formar quando a caixa do pedido entra na tela e pausa
+         fora dela (ou com a celebração aberta) para não pesar no celular. */
+      (function(){
+        "use strict";
+        var scene = document.getElementById("momo-scene");
+        var canvas = document.getElementById("momo-canvas");
+        if (!scene || !canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext("2d");
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var TAU = Math.PI * 2;
+        var w = 0, h = 0, particles = [], stars = [], rot = 0;
+        var targetX = 0, targetY = 0, pointerX = 0, pointerY = 0;
+        var visible = false, started = false, activeMs = 0, lastTs = null, rafId = null;
+
+        function rand(a, b){ return a + Math.random() * (b - a); }
+        function add(x, y, z, size, alpha, kind){
+          particles.push({
+            tx: x, ty: y, tz: z,
+            sx: rand(-3.4, 3.4), sy: rand(-2.8, 2.8), sz: rand(-2.8, 2.8),
+            size: size, alpha: alpha, kind: kind || "silver", phase: rand(0, TAU)
+          });
+        }
+        function build(){
+          particles = []; stars = [];
+          /* menos partículas em telas pequenas: mesmo desenho, sem travar */
+          var f = w < 560 ? 0.30 : 0.52;
+          var i, j, k;
+          /* aro principal: nuvem densa sobre a superfície de um toro 3D */
+          var R = 1.08, tube = 0.105;
+          var torusN = Math.round(5200 * f);
+          for (i = 0; i < torusN; i++){
+            var a = rand(0, TAU), b = rand(0, TAU), rr = tube * rand(0.72, 1.25);
+            var radial = R + rr * Math.cos(b);
+            add(radial * Math.cos(a), radial * Math.sin(a), rr * Math.sin(b), rand(0.8, 2.0), rand(0.4, 1));
+          }
+          /* fios luminosos discretos na estrutura do aro */
+          var wireN = Math.round(240 * f);
+          for (j = 0; j < 5; j++){
+            for (i = 0; i < wireN; i++){
+              var wa = (i / wireN) * TAU, wr = tube * (0.72 + j * 0.13);
+              var wrad = R + wr * Math.cos(j * 0.55);
+              add(wrad * Math.cos(wa), wrad * Math.sin(wa), wr * Math.sin(j * 0.55), rand(0.35, 0.85), rand(0.18, 0.52));
+            }
+          }
+          /* diamante: coroa larga, cintura e ponta inferior em facetas pontilhadas */
+          var topY = 1.68, girdleY = 1.32, bottomY = 1.02, rad = 0.36, N = 8, ring = [];
+          for (i = 0; i < N; i++){
+            var ra = (TAU * i) / N + Math.PI / 8;
+            ring.push([Math.cos(ra) * rad, girdleY, Math.sin(ra) * rad * 0.72]);
+          }
+          var crownN = Math.round(120 * f), pavN = Math.round(90 * f);
+          for (i = 0; i < N; i++){
+            var p = ring[i], q = ring[(i + 1) % N];
+            for (k = 0; k < crownN; k++){
+              var u = Math.random(), v = Math.random(), su = Math.sqrt(u);
+              add((1 - su) * p[0] + su * (1 - v) * q[0],
+                  (1 - su) * p[1] + su * (1 - v) * q[1] + su * v * topY,
+                  (1 - su) * p[2] + su * (1 - v) * q[2],
+                  rand(0.45, 1.35), rand(0.25, 0.95), "ice");
+            }
+            for (k = 0; k < pavN; k++){
+              var u2 = Math.random(), v2 = Math.random(), su2 = Math.sqrt(u2);
+              add((1 - su2) * p[0] + su2 * (1 - v2) * q[0],
+                  (1 - su2) * p[1] + su2 * (1 - v2) * q[1] + su2 * v2 * bottomY,
+                  (1 - su2) * p[2] + su2 * (1 - v2) * q[2],
+                  rand(0.4, 1.1), rand(0.22, 0.8), "ice");
+            }
+          }
+          /* cintura e arestas do diamante */
+          var edgeN = Math.round(70 * f), ribN = Math.round(60 * f);
+          for (i = 0; i < N; i++){
+            var ep = ring[i], eq = ring[(i + 1) % N], t;
+            for (k = 0; k < edgeN; k++){
+              t = k / edgeN;
+              add(ep[0] + (eq[0] - ep[0]) * t, girdleY, ep[2] + (eq[2] - ep[2]) * t, rand(0.55, 1.25), rand(0.4, 1), "edge");
+            }
+            for (k = 0; k < ribN; k++){
+              t = k / ribN;
+              add(ep[0] * (1 - t), girdleY * (1 - t) + topY * t, ep[2] * (1 - t), rand(0.45, 1.1), rand(0.3, 0.9), "edge");
+              add(ep[0] * (1 - t), girdleY * (1 - t) + bottomY * t, ep[2] * (1 - t), rand(0.4, 1), rand(0.25, 0.8), "edge");
+            }
+          }
+          /* poeira estelar ao redor */
+          for (i = 0; i < 240; i++){
+            stars.push({ x: rand(-2.5, 2.5), y: rand(-2.1, 2.3), z: rand(-1.5, 1.5), s: rand(0.3, 1.4), a: rand(0.12, 0.65), p: rand(0, TAU) });
+          }
+        }
+        function resize(){
+          var r = canvas.getBoundingClientRect();
+          if (r.width < 10 || r.height < 10) return;
+          var dpr = Math.min(window.devicePixelRatio || 1, r.width < 560 ? 1 : 1.35);
+          w = r.width; h = r.height;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          build();
+          /* anel já formado desenhado de cara: se qualquer gatilho de
+             animação falhar, ela ainda vê o anel inteiro, nunca um vazio */
+          if (!started || reduced) draw(60);
+          else draw(activeMs / 1000);
+        }
+        function project(x, y, z, rx, ry){
+          var cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+          var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+          var y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+          var focal = Math.min(w * 1.45, h * 1.12) * 0.92;
+          var scale = focal / (3.8 - z2);
+          return { x: w / 2 + x1 * scale, y: h * 0.46 - y1 * scale, z: z2, scale: scale };
+        }
+        function draw(t){
+          ctx.clearRect(0, 0, w, h);
+          /* partículas espalhadas se juntam e formam o anel e o diamante */
+          var formation = Math.min(1, Math.max(0, (t - 0.35) / 4.7));
+          var ease = formation * formation * (3 - 2 * formation);
+          var rx = 0.12 + Math.sin(t * 0.32) * 0.08 + pointerY * 0.18;
+          /* balança de leve em vez de girar inteiro: o anel fica sempre
+             reconhecível de frente e o movimento não pesa no celular */
+          var ry = Math.sin(t * 0.5) * 0.52 + pointerX * 0.3;
+          var glow = ctx.createRadialGradient(w / 2, h * 0.44, 2, w / 2, h * 0.44, Math.min(w, h) * 0.42);
+          glow.addColorStop(0, "rgba(205,220,255,.105)");
+          glow.addColorStop(0.38, "rgba(125,145,190,.035)");
+          glow.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, w, h);
+          var i, s, p, q;
+          for (i = 0; i < stars.length; i++){
+            s = stars[i];
+            q = project(s.x, s.y, s.z, rx, ry);
+            ctx.fillStyle = "rgba(205,220,255," + (s.a * (0.5 + 0.5 * Math.sin(t * 1.4 + s.p))) + ")";
+            ctx.beginPath();
+            ctx.arc(q.x, q.y, Math.max(0.35, s.s * q.scale * 0.012), 0, TAU);
+            ctx.fill();
+          }
+          var appear = Math.min(1, formation * 1.8);
+          var lastColor = "";
+          for (i = 0; i < particles.length; i++){
+            p = particles[i];
+            q = project(
+              p.sx + (p.tx - p.sx) * ease,
+              p.sy + (p.ty - p.sy) * ease,
+              p.sz + (p.tz - p.sz) * ease, rx, ry);
+            var tw = 0.72 + 0.28 * Math.sin(t * 2.1 + p.phase);
+            var size = Math.max(0.55, p.size * q.scale * 0.013);
+            var alpha = Math.min(1, p.alpha * tw * (0.75 + q.scale * 0.13) * appear);
+            var color = p.kind === "ice" ? "220,235,255" : p.kind === "edge" ? "250,250,255" : "198,214,242";
+            var fill = "rgba(" + color + "," + alpha.toFixed(3) + ")";
+            if (fill !== lastColor){ ctx.fillStyle = fill; lastColor = fill; }
+            ctx.beginPath();
+            ctx.arc(q.x, q.y, size, 0, TAU);
+            ctx.fill();
+          }
+          /* flashes ocasionais nas pontas do diamante */
+          for (i = 0; i < 5; i++){
+            var fa = t * 0.25 + (i * TAU) / 5;
+            q = project(Math.cos(fa) * 0.4, 1.48, Math.sin(fa) * 0.28, rx, ry);
+            var pulse = Math.max(0, Math.sin(t * 1.8 + i * 2));
+            if (pulse > 0.82){
+              ctx.strokeStyle = "rgba(235,245,255," + ((pulse - 0.82) * 2.7) + ")";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(q.x - 5, q.y); ctx.lineTo(q.x + 5, q.y);
+              ctx.moveTo(q.x, q.y - 5); ctx.lineTo(q.x, q.y + 5);
+              ctx.stroke();
+            }
+          }
+        }
+        function celebrationOpen(){
+          var c = document.getElementById("celebration");
+          return c && !c.classList.contains("hidden");
+        }
+        var lastDrawTs = 0;
+        function frame(ts){
+          rafId = null;
+          if (!visible || document.hidden || celebrationOpen()){ lastTs = null; return; }
+          if (lastTs === null) lastTs = ts;
+          var dt = Math.min(80, ts - lastTs);
+          lastTs = ts;
+          activeMs += dt;
+          rot += 0.0030 * (dt / 16.7);
+          pointerX += (targetX - pointerX) * 0.05;
+          pointerY += (targetY - pointerY) * 0.05;
+          /* ~30 FPS: bonito sem travar o celular */
+          if (ts - lastDrawTs >= 33){
+            lastDrawTs = ts;
+            draw(activeMs / 1000);
+          }
+          schedule();
+        }
+        function inViewport(){
+          var r = scene.getBoundingClientRect();
+          return r.width > 10 && r.bottom > 0 && r.top < window.innerHeight;
+        }
+        function maybeStart(){
+          if (!started){
+            started = true;
+            activeMs = 0; lastTs = null;
+            scene.classList.add("playing");
+          }
+          visible = true;
+          schedule();
+        }
+        function schedule(){
+          if (rafId === null && !reduced) rafId = requestAnimationFrame(frame);
+        }
+        canvas.addEventListener("pointermove", function(e){
+          var r = canvas.getBoundingClientRect();
+          targetX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          targetY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        });
+        canvas.addEventListener("pointerleave", function(){ targetX = 0; targetY = 0; });
+
+        var resizeTimer = null;
+        if ("ResizeObserver" in window){
+          new ResizeObserver(function(){
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resize, 120);
+          }).observe(canvas);
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        if (reduced){
+          scene.classList.add("playing");
+          return;
+        }
+        if ("IntersectionObserver" in window){
+          new IntersectionObserver(function(entries){
+            if (entries[0].isIntersecting) maybeStart();
+            else visible = false;
+          }, { threshold: 0.04, rootMargin: "80px 0px" }).observe(scene);
+        }
+        /* rede de segurança: confere a posição na mão, sem depender só do observer */
+        setInterval(function(){
+          if (document.hidden || celebrationOpen()) return;
+          if (!particles.length) resize();
+          if (inViewport()){
+            if (!started || !visible || rafId === null) maybeStart();
+          } else if (visible){
+            visible = false;
+          }
+        }, 700);
+      })();
+    </script>
+  </body>
+</html>
